@@ -2,7 +2,7 @@
 
 ## Projekt
 NLS Holding Website. Vite + React 19 (JavaScript), React Router, reines CSS.
-Inhalte auf Deutsch. Ziel: https://dmoame.github.io/nls-holding-website/
+Inhalte auf Deutsch. Ziel: https://dmoame.github.io/nls_website/
 
 ## Befehle
 - `npm run dev` – Dev-Server

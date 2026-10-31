@@ -19,10 +19,10 @@ npm run preview
 ## Deployment
 
 Die Website wird über GitHub Actions auf GitHub Pages veröffentlicht:
-https://dmoame.github.io/nls-holding-website/
+https://dmoame.github.io/nls_website/
 
 Jeder Push auf `main` löst den Workflow `.github/workflows/deploy.yml` aus. Der Vite-Base-Pfad
-ist auf `/nls-holding-website/` gesetzt. Tiefe Links werden über `public/404.html` aufgefangen.
+ist auf `/nls_website/` gesetzt. Tiefe Links werden über `public/404.html` aufgefangen.
 
 ## Inhalte
 
