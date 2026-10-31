@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#44693D" />
+    <meta
+      name="description"
+      content="Die NLS Holding verbindet Beteiligung mit aktiver Unternehmensentwicklung. Wirtschaftliche Stärke schafft langfristige gesellschaftliche Wirkung."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="NLS Holding" />
+    <meta property="og:title" content="NLS Holding – Unternehmen. Menschen. Wirkung." />
+    <meta
+      property="og:description"
+      content="Die NLS Holding verbindet Beteiligung mit aktiver Unternehmensentwicklung. Wirtschaftliche Stärke schafft langfristige gesellschaftliche Wirkung."
+    />
+    <title>NLS Holding – Unternehmen. Menschen. Wirkung.</title>
+    <script>
+      ;(function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded[0] + (decoded[1] ? '?' + decoded[1] : '') + l.hash,
+          )
+        }
+      })(window.location)
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
