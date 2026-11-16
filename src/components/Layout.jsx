@@ -1,17 +1,25 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { legalLinks, navLinks, teaserLinks } from '../data/site'
+import { legalLinks, navLinks } from '../data/site'
 import ButtonLink from './ButtonLink'
 import Logo from './Logo'
 
 const currentYear = new Date().getFullYear()
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '')
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'auto', block: 'start' })
+        return
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }
@@ -23,7 +31,7 @@ function CookieBanner() {
 
   if (!visible) return null
 
-  const accept = () => {
+  const acceptEssential = () => {
     window.localStorage.setItem('nls-cookie-consent', 'essential')
     setVisible(false)
   }
@@ -31,12 +39,14 @@ function CookieBanner() {
   return (
     <div className="cookie" role="region" aria-label="Cookie-Hinweis">
       <p>
-        Wir verwenden ausschließlich technisch notwendige Cookies. Mehr dazu in der{' '}
-        <Link to="/datenschutz">Datenschutzerklärung</Link>.
+        Diese Website verwendet ausschließlich technisch notwendige Cookies.{' '}
+        <Link to="/datenschutz">Datenschutzerklärung</Link>
       </p>
-      <button type="button" className="btn btn--primary btn--sm" onClick={accept}>
-        Verstanden
-      </button>
+      <div className="cookie__actions">
+        <button type="button" className="btn btn--primary btn--sm" onClick={acceptEssential}>
+          Nur essenzielle Cookies
+        </button>
+      </div>
     </div>
   )
 }
@@ -89,6 +99,12 @@ export default function Layout() {
                 {link.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/kontakt"
+              className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
+            >
+              Kontakt
+            </NavLink>
           </nav>
 
           <div className="header-actions">
@@ -116,17 +132,14 @@ export default function Layout() {
         aria-hidden={!menuOpen}
       >
         <nav className="mobile-nav__links" aria-label="Mobile Navigation">
-          {[...navLinks, { label: 'Kontakt', to: '/kontakt' }].map((link, index) => (
+          {[...navLinks, { label: 'Kontakt', to: '/kontakt' }].map((link) => (
             <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
               {link.label}
-              <span>{String(index + 1).padStart(2, '0')}</span>
             </Link>
           ))}
         </nav>
         <div className="mobile-nav__meta">
-          <span>NLS Holding · New Life Solution by Vaterhaus</span>
-          <a href="mailto:torsten.duerr@nlsholding.eu">torsten.duerr@nlsholding.eu</a>
-          <a href="mailto:christopher.tapley@nlsholding.eu">christopher.tapley@nlsholding.eu</a>
+          <span>New Life Solution</span>
         </div>
       </div>
 
@@ -140,7 +153,7 @@ export default function Layout() {
             <div className="footer-brand">
               <Logo />
               <p>
-                Die NLS Holding verbindet Beteiligung mit aktiver Unternehmensentwicklung.
+                New Life Solution verbindet Beteiligung mit aktiver Unternehmensentwicklung.
                 Wirtschaftliche Stärke schafft die Grundlage für langfristige gesellschaftliche
                 Wirkung.
               </p>
@@ -161,16 +174,13 @@ export default function Layout() {
             </div>
 
             <div className="footer-col">
-              <h4>NLS Group</h4>
+              <h4>Rechtliches</h4>
               <ul>
-                {teaserLinks.map((link) => (
+                {legalLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to}>{link.label}</Link>
                   </li>
                 ))}
-                <li>
-                  <Link to="/ueber-uns">Über uns</Link>
-                </li>
               </ul>
             </div>
 
@@ -178,28 +188,26 @@ export default function Layout() {
               <h4>Kontakt</h4>
               <ul>
                 <li>
-                  <a href="mailto:torsten.duerr@nlsholding.eu">Torsten Dürr</a>
+                  <span>[Standort Schweiz – Platzhalter]</span>
                 </li>
                 <li>
-                  <a href="mailto:christopher.tapley@nlsholding.eu">Christopher Tapley</a>
+                  <span>[Standort 2 – Platzhalter]</span>
                 </li>
                 <li>
-                  <span>Hauptsitz: Schweiz</span>
+                  <Link to="/kontakt">Kontaktseite</Link>
                 </li>
               </ul>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <p>© {currentYear} NLS Holding. Alle Rechte vorbehalten.</p>
+            <p>© {currentYear} New Life Solution. Alle Rechte vorbehalten.</p>
             <div className="footer-bottom__links">
               {legalLinks.map((link) => (
                 <Link key={link.to} to={link.to}>
                   {link.label}
                 </Link>
               ))}
-              <Link to="/investments">Investments</Link>
-              <Link to="/news">News</Link>
             </div>
           </div>
         </div>

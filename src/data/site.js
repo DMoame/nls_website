@@ -2,13 +2,9 @@ export const navLinks = [
   { label: 'Über uns', to: '/ueber-uns' },
   { label: 'Ansatz', to: '/ansatz' },
   { label: 'Für Unternehmer', to: '/fuer-unternehmer' },
-  { label: 'Karriere', to: '/karriere' },
-  { label: 'Team', to: '/team' },
-]
-
-export const teaserLinks = [
   { label: 'Investments', to: '/investments' },
   { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Karriere', to: '/karriere' },
   { label: 'News', to: '/news' },
 ]
 
@@ -16,29 +12,6 @@ export const legalLinks = [
   { label: 'Impressum', to: '/impressum' },
   { label: 'Datenschutz', to: '/datenschutz' },
   { label: 'AGB', to: '/agb' },
-]
-
-export const pillars = [
-  {
-    number: '01',
-    title: 'Unternehmen',
-    text: 'Bestehende Betriebe übernehmen, weiterentwickeln und neue Geschäftsfelder aufbauen.',
-  },
-  {
-    number: '02',
-    title: 'Menschen',
-    text: 'Fähigkeiten erkennen, Talente sichtbar machen und Menschen dort einsetzen, wo sie wirken.',
-  },
-  {
-    number: '03',
-    title: 'Kapital',
-    text: 'Investitionen ermöglichen Übernahmen, Infrastruktur und langfristigen Wertaufbau.',
-  },
-  {
-    number: '04',
-    title: 'Wirkung',
-    text: 'Wirtschaftliche Stabilität schafft die Grundlage für nachhaltige gesellschaftliche Wirkung.',
-  },
 ]
 
 export const principle = [
@@ -66,7 +39,7 @@ export const differentiators = [
   },
   {
     title: 'Menschen',
-    text: 'Stärken statt Lücken: Wir beurteilen Menschen nicht nur nach Lebensläufen, sondern nach Fähigkeiten, Erfahrung und Persönlichkeit.',
+    text: 'Stärken statt Lücken: Menschen werden nicht nur nach Lebensläufen beurteilt, sondern nach Fähigkeiten, Erfahrung und Persönlichkeit.',
   },
   {
     title: 'Kapital',
@@ -98,15 +71,6 @@ export const employeeBenefits = [
   'Entwicklungsmöglichkeiten',
   'Einblick in verschiedene Geschäftsmodelle',
   'Größere Gestaltungsmöglichkeiten',
-]
-
-export const employerTraits = [
-  'gabenorientiert',
-  'flexibel',
-  'unternehmerisch',
-  'gruppenübergreifend',
-  'entwicklungsorientiert',
-  'werteorientiert',
 ]
 
 export const founderChallenges = [
@@ -205,92 +169,84 @@ export const loop = [
   'Mehr gesellschaftliche Wirkung',
 ]
 
-export const values = [
+export const homeSummaries = [
   {
-    title: 'Verantwortung',
-    text: 'Wir übernehmen Verantwortung für Unternehmen, Menschen und das, was wir gemeinsam bewirken.',
+    title: 'Über uns',
+    to: '/ueber-uns',
+    text: 'Wer wir sind, wie wir wirken und wofür New Life Solution steht – inklusive Vision, Purpose und Team.',
   },
   {
-    title: 'Befähigung',
-    text: 'Wir setzen auf Stärken, Entwicklung und die Fähigkeit, das eigene Leben selbstbestimmt zu gestalten.',
+    title: 'Ansatz',
+    to: '/ansatz',
+    text: 'Was die New Life Solution Holding anders macht: Prinzip, stärkenorientiertes Arbeiten und Flexibilität als Vorteil.',
   },
   {
-    title: 'Verbundenheit',
-    text: 'Wir verbinden Unternehmen, Kompetenzen und Menschen – statt sie gegeneinander zu stellen.',
+    title: 'Für Unternehmer',
+    to: '/fuer-unternehmer',
+    text: 'Infrastruktur und Netzwerk für Gründer – damit das Unternehmen wachsen kann.',
   },
   {
-    title: 'Langfristigkeit',
-    text: 'Wir denken in Jahren und Jahrzehnten, nicht in Quartalen.',
+    title: 'Investments',
+    to: '/investments',
+    text: 'Warum mit uns: Beteiligung am Aufbau einer langfristig wachsenden Unternehmensplattform.',
+  },
+  {
+    title: 'Portfolio',
+    to: '/portfolio',
+    text: 'Einblick in Unternehmen und Geschäftsfelder der Gruppe (im Aufbau).',
+  },
+  {
+    title: 'Karriere',
+    to: '/karriere',
+    text: 'Warum bei New Life Solution arbeiten und welche Möglichkeiten entstehen.',
+  },
+  {
+    title: 'News',
+    to: '/news',
+    text: 'Einblicke und Neuigkeiten aus dem Aufbau der Gruppe (folgen).',
+  },
+  {
+    title: 'Kontakt',
+    to: '/kontakt',
+    text: 'Standorte und Kontaktmöglichkeiten für den direkten Austausch.',
   },
 ]
 
-export const dimensions = [
-  'Wirtschaftliche Entwicklung',
-  'Unternehmerische Chancen',
-  'Entwicklung von Menschen',
-  'Gesellschaftliche Verantwortung',
-  'Langfristige Perspektive',
+export const contactLocations = [
+  {
+    name: 'Headquarter Schweiz',
+    addressLines: ['[Straße und Hausnummer]', '[PLZ Ort]', 'Schweiz'],
+    email: '[allgemeine E-Mail Schweiz]',
+  },
+  {
+    name: '[Standort 2]',
+    addressLines: ['[Straße und Hausnummer]', '[PLZ Ort]', '[Land]'],
+    email: '[allgemeine E-Mail Standort 2]',
+  },
 ]
-
-export const comingSoon = {
-  investments: {
-    eyebrow: 'Investments',
-    title: 'Eine Plattform, die mit ihren Unternehmen wächst.',
-    text: 'Die Investments-Seite entsteht in der zweiten Phase. Sie wird zeigen, wie die NLS Holding Kapital einsetzt, Unternehmen entwickelt und langfristigen Wert aufbaut.',
-    points: [
-      'Beteiligungsstrategie und Auswahlkriterien',
-      'Aktiver Wertaufbau innerhalb der Gruppe',
-      'Diversifikation und langfristige Wachstumspfade',
-    ],
-  },
-  portfolio: {
-    eyebrow: 'Portfolio',
-    title: 'Unternehmen, die gemeinsam mehr erreichen.',
-    text: 'Das Portfolio wird in der zweiten Phase veröffentlicht. Es macht sichtbar, in welchen Bereichen die NLS Group tätig ist und wie die Unternehmen voneinander profitieren.',
-    points: [
-      'Unternehmen und Geschäftsfelder der Gruppe',
-      'Kompetenzen und Synergien im Verbund',
-      'Entwicklung der Plattform',
-    ],
-  },
-  news: {
-    eyebrow: 'News',
-    title: 'Einblicke in den Aufbau der Gruppe.',
-    text: 'Neuigkeiten, Hintergründe und Perspektiven aus der NLS Group folgen in der zweiten Phase.',
-    points: [
-      'Entwicklung der Holding und ihrer Unternehmen',
-      'Menschen und Verantwortung',
-      'Gesellschaftliche Wirkung',
-    ],
-  },
-}
 
 export const legalPages = {
   impressum: {
     title: 'Impressum',
     intro:
-      'Hier finden Sie die Anbieterkennzeichnung der NLS Holding. Die nachfolgenden Angaben sind Platzhalter und vor der Veröffentlichung zu vervollständigen.',
+      'Hier finden Sie die Anbieterkennzeichnung von New Life Solution. Die nachfolgenden Angaben sind Platzhalter und vor der Veröffentlichung zu vervollständigen.',
     sections: [
       {
-        heading: 'Angaben gemäß § 5 DDG',
+        heading: 'Angaben',
         paragraphs: [
-          'NLS Holding',
-          'New Life Solution by Vaterhaus',
+          'New Life Solution',
           '[Straße und Hausnummer]',
           '[PLZ und Ort]',
-          'Schweiz',
+          '[Land]',
         ],
       },
       {
         heading: 'Kontakt',
-        paragraphs: [
-          'E-Mail: torsten.duerr@nlsholding.eu',
-          'E-Mail: christopher.tapley@nlsholding.eu',
-        ],
+        paragraphs: ['E-Mail: [allgemeine E-Mail]'],
       },
       {
         heading: 'Vertretungsberechtigt',
-        paragraphs: ['Torsten Dürr, Group Chief Executive Officer, CFO'],
+        paragraphs: ['[Vertretungsberechtigte Person]'],
       },
       {
         heading: 'Registereintrag & Umsatzsteuer',
@@ -302,7 +258,7 @@ export const legalPages = {
       },
       {
         heading: 'Verantwortlich für den Inhalt',
-        paragraphs: ['Torsten Dürr, Adresse wie oben'],
+        paragraphs: ['[Name, Adresse]'],
       },
     ],
   },
@@ -313,10 +269,7 @@ export const legalPages = {
     sections: [
       {
         heading: 'Verantwortliche Stelle',
-        paragraphs: [
-          'NLS Holding, [Anschrift], Schweiz',
-          'E-Mail: torsten.duerr@nlsholding.eu',
-        ],
+        paragraphs: ['New Life Solution, [Anschrift]', 'E-Mail: [allgemeine E-Mail]'],
       },
       {
         heading: 'Hosting',
@@ -337,9 +290,9 @@ export const legalPages = {
         ],
       },
       {
-        heading: 'Kontaktformular',
+        heading: 'Kontakt',
         paragraphs: [
-          'Das Kontaktformular öffnet Ihr E-Mail-Programm. Es werden keine Formulardaten an einen Server der NLS Holding übertragen. Die Übermittlung erfolgt erst mit dem Versand Ihrer E-Mail.',
+          'Wenn Sie uns per E-Mail kontaktieren, werden die von Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage verarbeitet.',
         ],
       },
       {
@@ -353,24 +306,12 @@ export const legalPages = {
   agb: {
     title: 'Allgemeine Geschäftsbedingungen',
     intro:
-      'Die AGB der NLS Holding werden derzeit erstellt. Diese Seite ist ein Platzhalter und enthält noch keine verbindlichen Bedingungen.',
+      'Die AGB von New Life Solution werden derzeit erstellt. Diese Seite ist ein Platzhalter und enthält noch keine verbindlichen Bedingungen.',
     sections: [
-      {
-        heading: 'Geltungsbereich',
-        paragraphs: ['[Inhalt folgt]'],
-      },
-      {
-        heading: 'Leistungen',
-        paragraphs: ['[Inhalt folgt]'],
-      },
-      {
-        heading: 'Haftung',
-        paragraphs: ['[Inhalt folgt]'],
-      },
-      {
-        heading: 'Schlussbestimmungen',
-        paragraphs: ['[Inhalt folgt]'],
-      },
+      { heading: 'Geltungsbereich', paragraphs: ['[Inhalt folgt]'] },
+      { heading: 'Leistungen', paragraphs: ['[Inhalt folgt]'] },
+      { heading: 'Haftung', paragraphs: ['[Inhalt folgt]'] },
+      { heading: 'Schlussbestimmungen', paragraphs: ['[Inhalt folgt]'] },
     ],
   },
 }

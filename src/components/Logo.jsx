@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
+import logo from '../assets/nls-logo.png'
 
 export default function Logo({ onClick }) {
   return (
-    <Link to="/" className="logo" aria-label="NLS Holding – Startseite" onClick={onClick}>
-      <span className="logo-mark" aria-hidden="true">
-        N
-      </span>
+    <Link to="/" className="logo" aria-label="New Life Solution – Startseite" onClick={onClick}>
+      <img src={logo} alt="" className="logo-mark-img" width="448" height="400" decoding="async" />
       <span className="logo-text">
-        <span className="logo-name">NLS</span>
-        <span className="logo-sub">New Life Solution</span>
+        <span className="logo-name">New Life Solution</span>
       </span>
     </Link>
   )

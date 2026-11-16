@@ -1,34 +1,31 @@
-# NLS Holding – Website
+# New Life Solution – Website
 
-Website der NLS Holding (New Life Solution by Vaterhaus). Gebaut mit Vite, React und reinem CSS.
+Website von New Life Solution (New Life Solution by Vaterhaus). Gebaut mit Vite, React und reinem CSS.
+
+- Repo: `DMoame/nls_website`
+- Live: https://dmoame.github.io/nls_website/
+
+## Inhaltsbasis
+
+Grundlage für Struktur und Inhalte:
+- `~/Downloads/Website-Konzept - NLS.pptx` (Struktur/Botschaften; Folie 22 = Strukturvorgabe, Folien 1–19 provisorisch)
+- `~/Downloads/NLS - Führungsteam_20260908.docx` (Führungsteam)
+- Briefing CJ Tapley (30.09.2026): erste einfache, sehr professionelle und schlichte Website; News/Investments-Portfolio/Karriere-Offene-Stellen später ausbauen; keine Clipart/KI-Bilder (Platzhalter); Kontakt mit zwei Standorten + allgemeinen Mails (derzeit Platzhalter); Logo `NLS-Logo.png`.
 
 ## Entwicklung
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build
-
-```bash
 npm run build
 npm run preview
+npm run lint
 ```
 
-## Deployment
+## Inhalte im Code
 
-Die Website wird über GitHub Actions auf GitHub Pages veröffentlicht:
-https://dmoame.github.io/nls_website/
+- `src/data/site.js` – Navigation, Texte, Kontakt-Platzhalter, Rechtstexte (Platzhalter)
+- `src/data/leadership.js` – Führungsteam (Platzhalterbilder)
+- `src/assets/nls-logo.png` – Logo
 
-Jeder Push auf `main` löst den Workflow `.github/workflows/deploy.yml` aus. Der Vite-Base-Pfad
-ist auf `/nls_website/` gesetzt. Tiefe Links werden über `public/404.html` aufgefangen.
-
-## Inhalte
-
-- `src/data/site.js` – Texte, Navigation, Rechtstexte (Platzhalter)
-- `src/data/leadership.js` – Führungsteam
-- Fotos: `src/assets/` (aus dem Führungsteam-Dokument extrahiert)
-
-Rechtliche Angaben (Impressum, Datenschutz, AGB) sind Entwürfe und müssen vor der
-Veröffentlichung ergänzt und geprüft werden.
+Rechtliche Angaben und Kontaktdaten sind Platzhalter und müssen vor Veröffentlichung ergänzt/geprüft werden.

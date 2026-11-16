@@ -1,27 +1,24 @@
-import torstenImage from '../assets/image1.png'
-import christopherImage from '../assets/image2.jpeg'
-
 export const leadership = [
   {
     name: 'Torsten Dürr',
     role: 'Group Chief Executive Officer, CFO',
-    email: 'torsten.duerr@nlsholding.eu',
-    image: torstenImage,
-    imageAlt: 'Porträt von Torsten Dürr',
+    email: '',
+    image: null,
+    imageAlt: 'Porträtplatzhalter',
     languages: 'Deutsch, Englisch',
     nationality: 'Deutscher Staatsbürger',
     focus: ['Unternehmensführung', 'Finanzen', 'ERP-Strategie', 'General Management'],
     bio: [
       'Mit 30 Jahren Berufserfahrung in diversen Bereichen und Industrien hat Torsten als Schreiner angefangen. Er bewahrte den wachsenden Traum, einen Unterschied zu machen, und hat sich ständig weitergebildet – mit besonderen Schwerpunkten in Finanzen, Führung, ERP-Strategie und -Consulting sowie General Management.',
-      'Als treibende Kraft hat Torsten 2024 den Verein Vaterhaus gegründet und gleichzeitig die Idee für die Zusammenarbeit mit der neuen Holding NLS konzipiert und ins Leben gerufen.',
+      'Als treibende Kraft hat Torsten 2024 den Verein Vaterhaus gegründet und gleichzeitig die Idee für die Zusammenarbeit mit der neuen Holding New Life Solution konzipiert und ins Leben gerufen.',
     ],
   },
   {
     name: 'Christopher Tapley',
     role: 'Group Chief Marketing Officer, GM Schweiz',
-    email: 'christopher.tapley@nlsholding.eu',
-    image: christopherImage,
-    imageAlt: 'Porträt von Christopher Tapley',
+    email: '',
+    image: null,
+    imageAlt: 'Porträtplatzhalter',
     languages: 'Deutsch, Englisch, Französisch',
     nationality: 'US-Staatsbürger',
     focus: ['Markenführung', 'Marketingstrategie', 'Demand Generation', 'Change-Management'],

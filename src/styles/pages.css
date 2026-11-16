@@ -87,7 +87,7 @@
 }
 
 .orbit-card::before {
-  content: 'NLS';
+  content: 'New Life Solution';
   position: absolute;
   right: -0.08em;
   bottom: -0.3em;
@@ -1353,4 +1353,123 @@
   .chip {
     font-size: 0.8rem;
   }
+}
+
+.hero--compact {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.hero__grid--simple {
+  align-items: start;
+}
+
+.orbit-card--simple {
+  min-height: auto;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.summary-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.summary-card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.subnav-list {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 720px;
+}
+
+.subnav-list a {
+  color: var(--forest);
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+
+.subnav-list a:hover {
+  border-bottom-color: currentColor;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.info-card {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.info-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.plain-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plain-list li {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding-left: 0;
+}
+
+.profile__placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--sage);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.contact-locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.contact-address {
+  font-style: normal;
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.8rem 0;
+  color: var(--muted);
+}
+
+.contact-mail {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.profile__meta-sub {
+  margin-top: 0.8rem;
 }
