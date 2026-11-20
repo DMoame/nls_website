@@ -25,7 +25,8 @@ npm run lint
 ## Inhalte im Code
 
 - `src/data/site.js` – Navigation, Texte, Kontakt-Platzhalter, Rechtstexte (Platzhalter)
-- `src/data/leadership.js` – Führungsteam (Platzhalterbilder)
+- `src/data/leadership.js` – Führungsteam mit Porträts
+- `src/assets/torsten-duerr.png`, `src/assets/christopher-tapley.jpg` – Fotos des Führungsteams
 - `src/assets/nls-logo.png` – Logo
 
 Rechtliche Angaben und Kontaktdaten sind Platzhalter und müssen vor Veröffentlichung ergänzt/geprüft werden.

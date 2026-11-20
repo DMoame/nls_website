@@ -496,9 +496,9 @@
 }
 
 .loop-list li:not(:last-child)::after {
-  content: '→';
+  content: '•';
   color: var(--sage-deep);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 
 /* Team */

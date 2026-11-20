@@ -1,10 +1,13 @@
+import torstenPortrait from '../assets/torsten-duerr.png'
+import christopherPortrait from '../assets/christopher-tapley.jpg'
+
 export const leadership = [
   {
     name: 'Torsten Dürr',
     role: 'Group Chief Executive Officer, CFO',
     email: '',
-    image: null,
-    imageAlt: 'Porträtplatzhalter',
+    image: torstenPortrait,
+    imageAlt: 'Porträt von Torsten Dürr',
     languages: 'Deutsch, Englisch',
     nationality: 'Deutscher Staatsbürger',
     focus: ['Unternehmensführung', 'Finanzen', 'ERP-Strategie', 'General Management'],
@@ -17,8 +20,8 @@ export const leadership = [
     name: 'Christopher Tapley',
     role: 'Group Chief Marketing Officer, GM Schweiz',
     email: '',
-    image: null,
-    imageAlt: 'Porträtplatzhalter',
+    image: christopherPortrait,
+    imageAlt: 'Porträt von Christopher Tapley',
     languages: 'Deutsch, Englisch, Französisch',
     nationality: 'US-Staatsbürger',
     focus: ['Markenführung', 'Marketingstrategie', 'Demand Generation', 'Change-Management'],
