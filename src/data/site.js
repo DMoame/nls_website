@@ -256,43 +256,70 @@ export const legalPages = {
   datenschutz: {
     title: 'Datenschutz',
     intro:
-      'Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Diese Erklärung informiert über die Verarbeitung beim Besuch dieser Website.',
+      'Informationen nach Art. 13 DSGVO und § 165 Abs. 3 TKG 2021 für die Website von New Life Solution.',
     sections: [
       {
-        heading: 'Verantwortliche Stelle',
+        heading: 'Verantwortlicher und Geltungsbereich',
         paragraphs: [
-          'New Life Solution, Kronbichl 398, A-6232 Münster/Tirol, Österreich',
-          'E-Mail: Torsten.Duerr@NewLifeSolution.eu',
+          'Verantwortlich für die Datenverarbeitung: New Life Solution, Kronbichl 398, A-6232 Münster/Tirol, Österreich.',
+          'Kontakt: Torsten.Duerr@NewLifeSolution.eu, Telefon 0043 677 64840655.',
+          'Diese Erklärung gilt für https://newlifesolution.eu/ und den Mirror https://dmoame.github.io/nls_website/. Stand: 27. November 2026.',
         ],
       },
       {
-        heading: 'Hosting',
+        heading: 'Grundsätze der Verarbeitung',
         paragraphs: [
-          'Die Website wird über Cloudflare und GitHub Pages ausgeliefert. Beim Aufruf verarbeitet der Hostinganbieter technisch notwendige Verbindungsdaten wie IP-Adresse, Zeitpunkt und abgerufene Seite, um die Auslieferung sicherzustellen. Eine Zusammenführung mit anderen Datenquellen findet nicht statt.',
+          'Wir verarbeiten personenbezogene Daten nur, soweit dies für den Betrieb der Website, die Beantwortung von Anfragen oder zur Wahrung berechtigter Interessen erforderlich ist. Dabei gelten Zweckbindung und Datenminimierung nach Art. 5 DSGVO.',
+          'Es findet kein Tracking, keine Profilbildung und keine automatisierte Entscheidungsfindung im Sinne des Art. 22 DSGVO statt.',
         ],
       },
       {
-        heading: 'Cookies',
+        heading: 'Aufruf der Website',
         paragraphs: [
-          'Diese Website verwendet ausschließlich technisch notwendige Speicherung, etwa um Ihre Auswahl im Cookie-Hinweis zu speichern. Es werden keine Marketing- oder Analyse-Cookies eingesetzt.',
+          'Beim Aufruf werden technisch notwendige Verbindungsdaten verarbeitet: IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, HTTP-Status, übertragene Datenmenge, Browser- und Gerätekennung sowie gegebenenfalls die verweisende Seite.',
+          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der sicheren und störungsfreien Auslieferung. Die Daten werden nur so lange gespeichert, wie sie für Auslieferung und kurzfristige Sicherheitsprüfungen erforderlich sind; danach werden sie gelöscht oder anonymisiert.',
         ],
       },
       {
-        heading: 'Schriftarten',
+        heading: 'Hosting und Drittlandübermittlung',
         paragraphs: [
-          'Die verwendeten Schriftarten werden lokal ausgeliefert. Es findet keine Verbindung zu externen Schriftarten-Anbietern statt.',
+          'Die Hauptseite wird über Cloudflare und einen Cloudflare Tunnel von einem eigenen Server in Österreich ausgeliefert. Cloudflare, Inc. (USA) verarbeitet Verbindungsdaten als Auftragsverarbeiter. Für Übermittlungen in die USA stützt sich Cloudflare auf den EU-U.S. Data Privacy Framework und die EU-Standardvertragsklauseln im Data Processing Addendum.',
+          'Der Mirror wird über GitHub Pages ausgeliefert. GitHub, Inc. (USA) verarbeitet dabei ebenfalls Verbindungsdaten. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln im Data Processing Addendum von GitHub.',
+          'Eine darüber hinausgehende Weitergabe an Dritte erfolgt nicht; gesetzliche Offenlegungspflichten bleiben unberührt.',
         ],
       },
       {
-        heading: 'Kontakt',
+        heading: 'Speicherung auf dem Endgerät',
         paragraphs: [
-          'Wenn Sie uns per E-Mail kontaktieren, werden die von Ihnen übermittelten Daten zur Bearbeitung Ihrer Anfrage verarbeitet.',
+          'Diese Website setzt keine Cookies für Analyse, Werbung oder Personalisierung. Ausschließlich eine technisch notwendige Einstellung wird im lokalen Speicher des Browsers (localStorage) abgelegt, damit der Hinweis auf die Datenschutzerklärung nicht bei jedem Aufruf erneut erscheint.',
+          'Rechtsgrundlage sind Art. 6 Abs. 1 lit. f DSGVO und § 165 Abs. 3 TKG 2021. Die Einstellung verbleibt auf dem Gerät, bis Sie die Browserdaten löschen. Eine Einwilligung ist für diese technisch notwendige Speicherung nicht erforderlich.',
+        ],
+      },
+      {
+        heading: 'Schriftarten und Inhalte',
+        paragraphs: [
+          'Schriftarten und Bilddateien werden lokal aus dieser Website ausgeliefert. Es werden keine externen Schriftarten-, Statistik- oder Werbedienste geladen.',
+        ],
+      },
+      {
+        heading: 'Kontaktaufnahme',
+        paragraphs: [
+          'Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir die übermittelten Kontaktdaten und Inhalte ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Vertragsanbahnung Art. 6 Abs. 1 lit. b DSGVO.',
+          'Für den E-Mail-Verkehr nutzen wir ein Postfach bei Microsoft Outlook; Microsoft verarbeitet Nachrichten transportbedingt. Die Angaben werden gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
         ],
       },
       {
         heading: 'Ihre Rechte',
         paragraphs: [
-          'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Zudem können Sie eine erteilte Einwilligung jederzeit widerrufen.',
+          'Sie haben nach Art. 15 bis 21 DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen.',
+          'Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Bitte richten Sie Anfragen an Torsten.Duerr@NewLifeSolution.eu.',
+          'Beschwerden können Sie bei der Österreichischen Datenschutzbehörde einbringen.',
+        ],
+      },
+      {
+        heading: 'Änderungen',
+        paragraphs: [
+          'Änderungen der Rechtslage oder der Website können eine Anpassung dieser Erklärung erforderlich machen. Die jeweils aktuelle Fassung ist auf dieser Seite verfügbar.',
         ],
       },
     ],

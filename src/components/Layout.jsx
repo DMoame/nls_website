@@ -39,12 +39,12 @@ function CookieBanner() {
   return (
     <div className="cookie" role="region" aria-label="Cookie-Hinweis">
       <p>
-        Diese Website verwendet ausschließlich technisch notwendige Cookies.{' '}
-        <Link to="/datenschutz">Datenschutzerklärung</Link>
+        Diese Website verwendet keine Tracking-Cookies. Es wird nur eine technisch notwendige
+        Einstellung im Browser gespeichert. <Link to="/datenschutz">Datenschutzerklärung</Link>
       </p>
       <div className="cookie__actions">
         <button type="button" className="btn btn--primary btn--sm" onClick={acceptEssential}>
-          Nur essenzielle Cookies
+          Verstanden
         </button>
       </div>
     </div>
