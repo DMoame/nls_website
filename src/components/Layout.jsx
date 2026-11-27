@@ -188,10 +188,10 @@ export default function Layout() {
               <h4>Kontakt</h4>
               <ul>
                 <li>
-                  <span>[Standort Schweiz – Platzhalter]</span>
+                  <span>Kronbichl 398</span>
                 </li>
                 <li>
-                  <span>[Standort 2 – Platzhalter]</span>
+                  <span>A-6232 Münster/Tirol</span>
                 </li>
                 <li>
                   <Link to="/kontakt">Kontaktseite</Link>

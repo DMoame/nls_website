@@ -39,7 +39,6 @@ export default function App() {
           <Route path="kontakt" element={<Contact />} />
           <Route path="impressum" element={<LegalPage slug="impressum" />} />
           <Route path="datenschutz" element={<LegalPage slug="datenschutz" />} />
-          <Route path="agb" element={<LegalPage slug="agb" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

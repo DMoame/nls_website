@@ -45,7 +45,7 @@ export default function Contact() {
             ))}
           </div>
           <p className="contact-note" style={{ marginTop: '1.5rem' }}>
-            Angaben sind Platzhalter und werden ergänzt.
+            Angaben zu weiteren Standorten folgen.
           </p>
         </div>
       </section>

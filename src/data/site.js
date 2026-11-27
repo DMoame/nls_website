@@ -11,7 +11,6 @@ export const navLinks = [
 export const legalLinks = [
   { label: 'Impressum', to: '/impressum' },
   { label: 'Datenschutz', to: '/datenschutz' },
-  { label: 'AGB', to: '/agb' },
 ]
 
 export const principle = [
@@ -215,66 +214,65 @@ export const homeSummaries = [
 export const contactLocations = [
   {
     name: 'Headquarter Schweiz',
-    addressLines: ['[Straße und Hausnummer]', '[PLZ Ort]', 'Schweiz'],
-    email: '[allgemeine E-Mail Schweiz]',
+    addressLines: ['Adresse folgt', 'Schweiz'],
+    email: 'E-Mail folgt',
   },
   {
-    name: '[Standort 2]',
-    addressLines: ['[Straße und Hausnummer]', '[PLZ Ort]', '[Land]'],
-    email: '[allgemeine E-Mail Standort 2]',
+    name: 'Münster/Tirol',
+    addressLines: ['Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
+    email: 'Torsten.Duerr@NewLifeSolution.eu',
   },
 ]
 
 export const legalPages = {
   impressum: {
     title: 'Impressum',
-    intro:
-      'Hier finden Sie die Anbieterkennzeichnung von New Life Solution. Die nachfolgenden Angaben sind Platzhalter und vor der Veröffentlichung zu vervollständigen.',
+    intro: 'Anbieterkennzeichnung und verantwortliche Ansprechpartner von New Life Solution.',
     sections: [
       {
         heading: 'Angaben',
-        paragraphs: [
-          'New Life Solution',
-          '[Straße und Hausnummer]',
-          '[PLZ und Ort]',
-          '[Land]',
-        ],
+        paragraphs: ['New Life Solution', 'Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
       },
       {
         heading: 'Kontakt',
-        paragraphs: ['E-Mail: [allgemeine E-Mail]'],
-      },
-      {
-        heading: 'Vertretungsberechtigt',
-        paragraphs: ['[Vertretungsberechtigte Person]'],
-      },
-      {
-        heading: 'Registereintrag & Umsatzsteuer',
         paragraphs: [
-          '[Handelsregister / Registergericht]',
-          '[Registernummer]',
-          '[Umsatzsteuer-Identifikationsnummer]',
+          'E-Mail: Torsten.Duerr@NewLifeSolution.eu',
+          'Telefon: +43 677 64840655',
         ],
       },
       {
+        heading: 'Vertretungsberechtigt',
+        paragraphs: ['Torsten Dürr (CEO)'],
+      },
+      {
+        heading: 'Registereintrag & Umsatzsteuer',
+        paragraphs: ['Angaben folgen nach der Gründung.'],
+      },
+      {
         heading: 'Verantwortlich für den Inhalt',
-        paragraphs: ['[Name, Adresse]'],
+        paragraphs: [
+          'Christopher Tapley (CMO)',
+          'E-Mail: Christopher.Tapley@NewLifeSolution.eu',
+        ],
       },
     ],
   },
   datenschutz: {
     title: 'Datenschutz',
     intro:
-      'Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Diese Datenschutzerklärung ist ein Entwurf und vor der Veröffentlichung rechtlich zu prüfen und zu vervollständigen.',
+      'Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Diese Erklärung informiert über die Verarbeitung beim Besuch dieser Website.',
     sections: [
       {
         heading: 'Verantwortliche Stelle',
-        paragraphs: ['New Life Solution, [Anschrift]', 'E-Mail: [allgemeine E-Mail]'],
+        paragraphs: [
+          'New Life Solution, Kronbichl 398, A-6232 Münster/Tirol, Österreich',
+          'E-Mail: Torsten.Duerr@NewLifeSolution.eu',
+        ],
       },
       {
         heading: 'Hosting',
         paragraphs: [
-          'Diese Website wird über GitHub Pages bereitgestellt. Beim Aufruf verarbeitet GitHub technische Verbindungsdaten, die für die Auslieferung der Website erforderlich sind. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub.',
+          'Die Website wird über Cloudflare und GitHub Pages ausgeliefert. Beim Aufruf verarbeitet der Hostinganbieter technisch notwendige Verbindungsdaten wie IP-Adresse, Zeitpunkt und abgerufene Seite, um die Auslieferung sicherzustellen. Eine Zusammenführung mit anderen Datenquellen findet nicht statt.',
         ],
       },
       {
@@ -286,7 +284,7 @@ export const legalPages = {
       {
         heading: 'Schriftarten',
         paragraphs: [
-          'Die verwendeten Schriftarten werden lokal von unserem Server ausgeliefert. Es findet keine Verbindung zu externen Schriftarten-Anbietern statt.',
+          'Die verwendeten Schriftarten werden lokal ausgeliefert. Es findet keine Verbindung zu externen Schriftarten-Anbietern statt.',
         ],
       },
       {
@@ -301,17 +299,6 @@ export const legalPages = {
           'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Zudem können Sie eine erteilte Einwilligung jederzeit widerrufen.',
         ],
       },
-    ],
-  },
-  agb: {
-    title: 'Allgemeine Geschäftsbedingungen',
-    intro:
-      'Die AGB von New Life Solution werden derzeit erstellt. Diese Seite ist ein Platzhalter und enthält noch keine verbindlichen Bedingungen.',
-    sections: [
-      { heading: 'Geltungsbereich', paragraphs: ['[Inhalt folgt]'] },
-      { heading: 'Leistungen', paragraphs: ['[Inhalt folgt]'] },
-      { heading: 'Haftung', paragraphs: ['[Inhalt folgt]'] },
-      { heading: 'Schlussbestimmungen', paragraphs: ['[Inhalt folgt]'] },
     ],
   },
 }

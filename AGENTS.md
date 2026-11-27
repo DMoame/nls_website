@@ -2,7 +2,7 @@
 
 ## Projekt
 New Life Solution Website (New Life Solution by Vaterhaus). Vite + React 19 (JavaScript), React Router, reines CSS.
-Inhalte auf Deutsch. Live: https://dmoame.github.io/nls_website/ (GitHub Pages, Push auf `main` deployt).
+Inhalte auf Deutsch. Primärdomain: https://newlifesolution.eu/ (Hosting auf `vhnls` via Cloudflare Tunnel). GitHub Pages läuft zusätzlich als öffentlicher Mirror unter https://dmoame.github.io/nls_website/; Repo ist öffentlich.
 
 ## Inhaltsbasis (Quelle der Wahrheit)
 - `~/Downloads/Website-Konzept - NLS.pptx` – Struktur/Botschaften/Zielgruppen. **Folie 22 = Struktur-Vorgabe**, Folien 1–19 = provisorische Content-Ideen (auszuarbeiten). Folie 20 gute, Folie 21 schlechte Website-Beispiele (Holdings).
@@ -37,4 +37,5 @@ Inhalte auf Deutsch. Live: https://dmoame.github.io/nls_website/ (GitHub Pages, 
 - Keine Kommentare im Code. Deutsche Texte, keine erfundenen Fakten.
 - Neue Route: Seite anlegen, in `src/App.jsx` registrieren, ggf. Navigation in `site.js`.
 - Vor Abschluss: `npm run lint` und `npm run build`.
-- Deploy: Push auf `main` startet GitHub Actions (Pages). Base-Pfad `/nls_website/` nicht ändern.
+- Deploy: Push auf `main` startet `.github/workflows/deploy-pages.yml` (Pages-Mirror, Base `/nls_website/`). `.github/workflows/deploy-server.yml` wird manuell gestartet (Server, Base `/`).
+- Hosting/Übergabe: `HOSTING.md` ist Source of Truth für Cloudflare, DNS, Secrets und offene Schritte. Das Repo ist öffentlich, damit Pages ausgeliefert werden kann.

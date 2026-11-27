@@ -33,11 +33,6 @@ export default function LegalPage({ slug }) {
           </nav>
 
           <div className="legal-body">
-            <div className="draft-note">
-              Entwurf: Dieser Text ist ein Platzhalter und muss vor der Veröffentlichung rechtlich
-              geprüft und durch die tatsächlichen Angaben ersetzt werden.
-            </div>
-
             {page.sections.map((section) => (
               <section key={section.heading}>
                 <h2>{section.heading}</h2>

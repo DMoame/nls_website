@@ -1,0 +1,61 @@
+name: Deploy NLS website to vhnls
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nls-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      VITE_BASE: /
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Prepare deploy key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "${{ secrets.NLS_DEPLOY_KEY }}" > ~/.ssh/nls_deploy
+          chmod 600 ~/.ssh/nls_deploy
+          for i in $(seq 1 30); do
+            ssh-keyscan -H vhnls >> ~/.ssh/known_hosts && break
+            sleep 5
+          done
+          test -s ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          REMOTE: admindominik@vhnls
+          DEPLOY_DIR: /home/admindominik/nls_website/dist
+        run: |
+          ssh -i ~/.ssh/nls_deploy "$REMOTE" "mkdir -p '$DEPLOY_DIR' && rm -rf '$DEPLOY_DIR'/*"
+          scp -i ~/.ssh/nls_deploy -r dist/. "$REMOTE:$DEPLOY_DIR/"
