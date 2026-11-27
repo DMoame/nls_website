@@ -13,6 +13,8 @@ export const legalLinks = [
   { label: 'Datenschutz', to: '/datenschutz' },
 ]
 
+export const contactEmail = 'Torsten.Duerr@NewLifeSolution.eu'
+
 export const principle = [
   {
     number: '01',
@@ -215,7 +217,7 @@ export const contactLocations = [
   {
     name: 'Hauptquartier',
     addressLines: ['Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
-    email: 'Torsten.Duerr@NewLifeSolution.eu',
+    email: contactEmail,
     phone: '0043 677 64840655',
   },
 ]

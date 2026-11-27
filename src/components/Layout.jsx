@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { legalLinks, navLinks } from '../data/site'
+import { contactEmail, legalLinks, navLinks } from '../data/site'
 import ButtonLink from './ButtonLink'
 import Logo from './Logo'
 
 const currentYear = new Date().getFullYear()
+const contactHref = `mailto:${contactEmail}`
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -99,16 +100,13 @@ export default function Layout() {
                 {link.label}
               </NavLink>
             ))}
-            <NavLink
-              to="/kontakt"
-              className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
-            >
+            <a href={contactHref} className="nav-link">
               Kontakt
-            </NavLink>
+            </a>
           </nav>
 
           <div className="header-actions">
-            <ButtonLink to="/kontakt" size="sm">
+            <ButtonLink href={contactHref} size="sm">
               Kontakt
             </ButtonLink>
             <button
@@ -132,11 +130,14 @@ export default function Layout() {
         aria-hidden={!menuOpen}
       >
         <nav className="mobile-nav__links" aria-label="Mobile Navigation">
-          {[...navLinks, { label: 'Kontakt', to: '/kontakt' }].map((link) => (
+          {navLinks.map((link) => (
             <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
               {link.label}
             </Link>
           ))}
+          <a href={contactHref} onClick={() => setMenuOpen(false)}>
+            Kontakt
+          </a>
         </nav>
         <div className="mobile-nav__meta">
           <span>New Life Solution</span>

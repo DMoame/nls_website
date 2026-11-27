@@ -39,7 +39,8 @@ export default function Contact() {
                   ))}
                 </address>
                 <p className="contact-mail">
-                  <strong>E-Mail:</strong> {loc.email}
+                  <strong>E-Mail:</strong>{' '}
+                  <a href={`mailto:${loc.email}`}>{loc.email}</a>
                 </p>
                 {loc.phone && (
                   <p className="contact-mail">
