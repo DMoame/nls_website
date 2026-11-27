@@ -26,12 +26,14 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 - GitHub Secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `CLOUDFLARE_TUNNEL_TOKEN` sind gesetzt; lokale Deploy-Keys entfernt.
 - Repo ist öffentlich; Pages-Deploy läuft erfolgreich. Aktueller Stand: Commit `fee755f`.
 - Verifiziert: `.eu` 200, `www` 301 → `.eu`, `.org/.de/.at` 301 → `.eu`, `/impressum` und `/datenschutz` 200, Pages-Mirror 200.
+- Kontaktformular auf `/kontakt` mit eigener E-Mail-Adresse, Betreff und Nachricht; `Senden` öffnet aktuell das Mailprogramm mit einer vorbereiteten E-Mail an `Torsten.Duerr@NewLifeSolution.eu`.
 
 ### Noch offen
 
 - Tailscale-OAuth-Client `github-actions-nls` muss widerrufen und neu erzeugt werden: Die Credentials wurden im Chat sichtbar gemacht und werden daher nicht verwendet. Der manuelle Server-Workflow bleibt bis dahin aus.
 - DMARC/DKIM erst nach Abstimmung mit dem Mail-Anbieter.
 - Rechtliche Angaben: New Life Solution ist in Gründung; eine juristische Person existiert derzeit nicht. Registereintrag, USt-IdNr., weitere Standorte und AGB folgen erst nach Gründung/Freigabe.
+- Kontaktformular später auf echten Maildienst umstellen (Details unten); aktuell bewusst nur `mailto`, weil kein Provider und keine Zugangsdaten freigegeben sind.
 
 ## Sicherheitsentscheidungen
 
@@ -96,6 +98,19 @@ docker compose logs --tail=30 cloudflared
 
 Später mit dem Mail-Anbieter abstimmen. Aktuell sind SPF, MX und `MS=ms35791483` aktiv.
 
+### 3. Kontaktformular auf Maildienst umstellen
+
+Aktuell öffnet `Senden` auf `/kontakt` nur das lokale Mailprogramm mit Empfänger, Betreff und Nachricht. Für automatischen Versand braucht es einen serverseitigen Endpunkt; der Dienst ist noch nicht festgelegt.
+
+Voraussetzungen vor der Umstellung:
+
+- Provider/Dienst festlegen: SMTP-Relay oder HTTP-API, keine Auswahl ohne Freigabe.
+- Zugangsdaten/API-Key ausschließlich serverseitig auf `vhnls` ablegen, nie in Repo, Chat, Logs oder Doku.
+- Technische Absenderadresse und Endpoint klären; DMARC/DKIM vor Produktivbetrieb abschließen.
+- Spam-/Missbrauchsschutz und Rate-Limit einplanen.
+- Datenschutzerklärung anpassen: Empfänger, Auftragsverarbeiter, Drittlandtransfer mit SCCs/DPF, Speicherdauer.
+- Caddy/Cloudflare-Route für den Endpunkt ergänzen und den Versand mit einer echten Testmail prüfen.
+
 ## Fortsetzung durch den Assistenten
 
 1. `tailscale status` und `ssh admindominik@vhnls` prüfen.
@@ -118,3 +133,4 @@ Später mit dem Mail-Anbieter abstimmen. Aktuell sind SPF, MX und `MS=ms35791483
    curl -sSI -L https://newlifesolution.at/
    curl -sSI https://dmoame.github.io/nls_website/
    ```
+5. Nach Freigabe eines Maildienstes: Endpunkt auf `vhnls` einrichten, Secrets setzen, Datenschutzerklärung anpassen und echten Testversand prüfen.

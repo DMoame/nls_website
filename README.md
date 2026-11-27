@@ -38,4 +38,4 @@ npm run lint
 - `src/assets/torsten-duerr.png`, `src/assets/christopher-tapley.jpg` – Fotos des Führungsteams
 - `src/assets/nls-logo.png` – Logo
 
-Impressum und Datenschutz enthalten die übermittelten Angaben und weisen auf den Gründungsstatus hin; eine juristische Person existiert derzeit nicht. Registereintrag, USt-IdNr., weitere Standorte und AGB folgen nach Gründung/Freigabe.
+Impressum und Datenschutz enthalten die übermittelten Angaben und weisen auf den Gründungsstatus hin; eine juristische Person existiert derzeit nicht. Registereintrag, USt-IdNr., weitere Standorte und AGB folgen nach Gründung/Freigabe. Das Kontaktformular öffnet aktuell das Mailprogramm mit vorbereiteter E-Mail an Torsten Dürr; die spätere Umstellung auf einen Maildienst ist in `HOSTING.md` dokumentiert.
