@@ -213,14 +213,10 @@ export const homeSummaries = [
 
 export const contactLocations = [
   {
-    name: 'Headquarter Schweiz',
-    addressLines: ['Adresse folgt', 'Schweiz'],
-    email: 'E-Mail folgt',
-  },
-  {
-    name: 'Münster/Tirol',
+    name: 'Hauptquartier',
     addressLines: ['Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
     email: 'Torsten.Duerr@NewLifeSolution.eu',
+    phone: '0043 677 64840655',
   },
 ]
 
@@ -237,7 +233,7 @@ export const legalPages = {
         heading: 'Kontakt',
         paragraphs: [
           'E-Mail: Torsten.Duerr@NewLifeSolution.eu',
-          'Telefon: +43 677 64840655',
+          'Telefon: 0043 677 64840655',
         ],
       },
       {

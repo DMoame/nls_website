@@ -274,6 +274,24 @@ export default function About({ section }) {
                       <h4 className="profile__meta-sub">Herkunft</h4>
                       <p>{person.nationality}</p>
                     </div>
+                    <div>
+                      <h4>{person.responsibility}</h4>
+                      <p>
+                        {person.name} | {person.shortRole}
+                      </p>
+                      <p>
+                        <a className="text-link" href={`mailto:${person.email}`}>
+                          {person.email}
+                        </a>
+                      </p>
+                      {person.phone && (
+                        <p>
+                          <a className="text-link" href={`tel:${person.phone.replace(/\D/g, '')}`}>
+                            {person.phone}
+                          </a>
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>

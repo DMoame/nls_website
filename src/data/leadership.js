@@ -5,7 +5,10 @@ export const leadership = [
   {
     name: 'Torsten Dürr',
     role: 'Group Chief Executive Officer, CFO',
-    email: '',
+    responsibility: 'Verantwortlich',
+    shortRole: 'CEO',
+    email: 'Torsten.Duerr@NewLifeSolution.eu',
+    phone: '0043 677 64840655',
     image: torstenPortrait,
     imageAlt: 'Porträt von Torsten Dürr',
     languages: 'Deutsch, Englisch',
@@ -19,7 +22,9 @@ export const leadership = [
   {
     name: 'Christopher Tapley',
     role: 'Group Chief Marketing Officer, GM Schweiz',
-    email: '',
+    responsibility: 'Content',
+    shortRole: 'CMO',
+    email: 'Christopher.Tapley@NewLifeSolution.eu',
     image: christopherPortrait,
     imageAlt: 'Porträt von Christopher Tapley',
     languages: 'Deutsch, Englisch, Französisch',

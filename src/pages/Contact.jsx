@@ -41,6 +41,11 @@ export default function Contact() {
                 <p className="contact-mail">
                   <strong>E-Mail:</strong> {loc.email}
                 </p>
+                {loc.phone && (
+                  <p className="contact-mail">
+                    <strong>Telefon:</strong> {loc.phone}
+                  </p>
+                )}
               </Reveal>
             ))}
           </div>
