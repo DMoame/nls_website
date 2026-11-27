@@ -314,6 +314,7 @@ export const legalPages = {
         heading: 'Kontaktaufnahme',
         paragraphs: [
           'Wenn Sie per E-Mail oder Telefon kontaktieren, werden die übermittelten Kontaktdaten und Inhalte ausschließlich zur Bearbeitung der Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Vertragsanbahnung Art. 6 Abs. 1 lit. b DSGVO.',
+          'Das Kontaktformular auf dieser Website öffnet Ihr Mailprogramm mit einer vorbereiteten E-Mail an Torsten Dürr. Die Eingaben werden nicht auf dieser Website gespeichert und erst mit dem Absenden im Mailprogramm versendet.',
           'Für den E-Mail-Verkehr wird ein Postfach bei Microsoft Outlook genutzt; Microsoft verarbeitet Nachrichten transportbedingt. Die Angaben werden gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
         ],
       },
