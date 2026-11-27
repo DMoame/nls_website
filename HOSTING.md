@@ -18,18 +18,18 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 - DNS-Import enthält MX `0 newlifesolution-eu.mail.protection.outlook.com.`, TXT `v=spf1 include:spf.protection.outlook.com -all` und TXT `MS=ms35791483`.
 - Cloudflare-Tunnel `nls-vhnls`, ID `33d4d0ad-115c-42b6-b60a-69df92e6f257`, ist angelegt.
 - Public Hostname `@ newlifesolution.eu` → `HTTP 127.0.0.1:8080` ist als Route hinterlegt.
-- Server `vhnls`: Caddy läuft als Container `nls-caddy` auf `127.0.0.1:8080`; `dist/` ist vorhanden.
+- DNS: Tunnel-Records für `@` und `www`; MX und beide TXT-Records unverändert. `autodiscover` ist DNS only.
+- Server `vhnls`: Caddy läuft als Container `nls-caddy` auf `127.0.0.1:8080`; `dist/` ist vorhanden. `www` wird in Caddy per 301 auf `https://newlifesolution.eu/` weitergeleitet.
 - Deploy-Key: öffentlicher Teil liegt auf `vhnls` in `authorized_keys`; privater Teil als GitHub Secret `NLS_DEPLOY_KEY`.
-- Repo-Änderungen sind vorbereitet: Impressum, Datenschutz, AGB-Entfernung, zwei Deploy-Workflows, Base-Pfad.
+- Repo ist öffentlich; Commit `60e40ec` ist gepusht, Pages-Deploy läuft erfolgreich.
 
 ### Noch offen
 
-- Alte A-Records `newlifesolution.eu` und `www` → `185.198.232.16` bei Cloudflare löschen; CNAME `@`/`www` → `<tunnel-id>.cfargotunnel.com` (proxied) sicherstellen.
-- Redirects: `www`, `.org`, `.de`, `.at` → `https://newlifesolution.eu/` (301).
+- Redirects `.org`, `.de`, `.at` → `https://newlifesolution.eu/` (301) bei Helloly. `www` läuft bereits über Caddy.
 - Tailscale-OAuth-Client `github-actions-nls` mit Scope `Auth Keys: Write` und ACL-Eintrag fehlt.
 - GitHub Secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `CLOUDFLARE_TUNNEL_TOKEN` fehlen.
-- `cloudflared`-Container ist vorbereitet, aber noch nicht gestartet.
-- Änderungen sind noch nicht committet/gepusht; Repo ist noch privat.
+- `cloudflared`-Container ist vorbereitet, aber noch nicht gestartet (Domain liefert daher 530).
+- Tailscale-OAuth-Client und die drei GitHub Secrets fehlen noch.
 
 ## Sicherheitsentscheidungen
 
@@ -46,26 +46,21 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 
 ## Offene Schritte für den User
 
-### 1. Cloudflare-DNS bereinigen
+### 1. Cloudflare-DNS
 
-In Cloudflare → DNS → Records:
-
-- A `newlifesolution.eu → 185.198.232.16` löschen.
-- A `www → 185.198.232.16` löschen.
-- CNAME `@ → 33d4d0ad-115c-42b6-b60a-69df92e6f257.cfargotunnel.com` (proxied) sicherstellen, sonst anlegen.
-- CNAME `www → 33d4d0ad-115c-42b6-b60a-69df92e6f257.cfargotunnel.com` (proxied) anlegen.
-- `autodiscover` auf DNS only setzen. MX und beide TXT-Records unverändert lassen.
+Erledigt: Tunnel-Records für `@` und `www`, MX/TXT unverändert, `autodiscover` DNS only.
 
 ### 2. Redirects
 
+`www.newlifesolution.eu → https://newlifesolution.eu/` läuft über Caddy auf `vhnls`.
+
 | Quelle | Ziel | Typ |
 |---|---|---|
-| `www.newlifesolution.eu` | `https://newlifesolution.eu/` | 301 |
 | `newlifesolution.org` | `https://newlifesolution.eu/` | 301 |
 | `newlifesolution.de` | `https://newlifesolution.eu/` | 301 |
 | `newlifesolution.at` | `https://newlifesolution.eu/` | 301 |
 
-Bevorzugt Cloudflare Bulk Redirects mit „Preserve path suffix/query“. Die drei TLDs können auch direkt bei Helloly per URL-Weiterleitung umgestellt werden.
+Direkt bei Helloly im DNS-Editor als URL-Weiterleitung setzen.
 
 ### 3. Tailscale
 
@@ -103,17 +98,8 @@ rm -f /tmp/opencode/nls_deploy_key /tmp/opencode/nls_deploy_key.pub
    docker compose logs --tail=30 cloudflared
    curl -sSI http://127.0.0.1:8080/
    ```
-3. Repo veröffentlichen und Änderungen pushen:
-   ```bash
-   gh repo edit DMoame/nls_website --visibility public
-   cd ~/Projekte/Torsten/NLS
-   npm run lint
-   npm run build
-   git add .
-   git commit -m "Publish NLS site via Pages and Cloudflare-ready server deploy"
-   git push
-   ```
-4. GitHub Actions-Log prüfen; beide Workflows dürfen nicht fehlschlagen.
+3. Repo ist öffentlich, Commit `60e40ec` ist gepusht; der Pages-Deploy-Lauf war erfolgreich.
+4. GitHub Actions-Logs prüfen; der Server-Workflow wird nur manuell gestartet.
 5. Verifikation:
    ```bash
    curl -sSI https://newlifesolution.eu/
