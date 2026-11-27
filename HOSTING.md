@@ -24,7 +24,7 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 - Redirects `.org`, `.de`, `.at` sind bei Helloly als URL-Weiterleitung auf `https://newlifesolution.eu/` gesetzt.
 - Deploy-Key: öffentlicher Teil liegt auf `vhnls` in `authorized_keys`; privater Teil als GitHub Secret `NLS_DEPLOY_KEY`.
 - GitHub Secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `CLOUDFLARE_TUNNEL_TOKEN` sind gesetzt; lokale Deploy-Keys entfernt.
-- Repo ist öffentlich; Pages-Deploy läuft erfolgreich. Aktueller Stand: Commit `2f05a00`.
+- Repo ist öffentlich; Pages-Deploy läuft erfolgreich. Aktueller Stand: Commit `064363d`.
 - Verifiziert: `.eu` 200, `www` 301 → `.eu`, `.org/.de/.at` 301 → `.eu`, `/impressum` und `/datenschutz` 200, Pages-Mirror 200.
 
 ### Noch offen
