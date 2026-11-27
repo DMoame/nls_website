@@ -16,91 +16,100 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 - Cloudflare-Konto (Anmeldung mit GitHub `DMoame`) ist angelegt.
 - Zone `newlifesolution.eu` ist bei Cloudflare aktiv; Nameserver sind `rene.ns.cloudflare.com` und `stephane.ns.cloudflare.com`.
 - DNS-Import enthält MX `0 newlifesolution-eu.mail.protection.outlook.com.`, TXT `v=spf1 include:spf.protection.outlook.com -all` und TXT `MS=ms35791483`.
-- Cloudflare-Tunnel `nls-vhnls`, ID `33d4d0ad-115c-42b6-b60a-69df92e6f257`, ist angelegt.
-- Public Hostname `@ newlifesolution.eu` → `HTTP 127.0.0.1:8080` ist als Route hinterlegt.
 - DNS: Tunnel-Records für `@` und `www`; MX und beide TXT-Records unverändert. `autodiscover` ist DNS only.
-- Server `vhnls`: Caddy läuft als Container `nls-caddy` auf `127.0.0.1:8080`; `dist/` ist vorhanden. `www` wird in Caddy per 301 auf `https://newlifesolution.eu/` weitergeleitet.
+- Cloudflare-Tunnel `nls-vhnls`, ID `33d4d0ad-115c-42b6-b60a-69df92e6f257`, läuft mit vier registrierten Verbindungen.
+- Cloudflare-Routen: `@ newlifesolution.eu` und `www.newlifesolution.eu` → `HTTP 127.0.0.1:8080`. Nicht HTTPS.
+- Server `vhnls`: Caddy läuft als Container `nls-caddy` auf `127.0.0.1:8080`; `dist/` ist vorhanden.
+- `cloudflared` läuft als Container `nls-cloudflared` mit `network_mode: host` und `TUNNEL_TOKEN` aus `/home/admindominik/nls_website/cloudflared/token.env`.
+- Redirects `.org`, `.de`, `.at` sind bei Helloly als URL-Weiterleitung auf `https://newlifesolution.eu/` gesetzt.
 - Deploy-Key: öffentlicher Teil liegt auf `vhnls` in `authorized_keys`; privater Teil als GitHub Secret `NLS_DEPLOY_KEY`.
-- Repo ist öffentlich; Commit `60e40ec` ist gepusht, Pages-Deploy läuft erfolgreich.
+- GitHub Secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `CLOUDFLARE_TUNNEL_TOKEN` sind gesetzt; lokale Deploy-Keys entfernt.
+- Repo ist öffentlich; Pages-Deploy läuft erfolgreich. Letzte Commits: `60e40ec`, `e305577`.
+- Verifiziert: `.eu` 200, `www` 301 → `.eu`, `.org/.de/.at` 301 → `.eu`, `/impressum` und `/datenschutz` 200, Pages-Mirror 200.
 
 ### Noch offen
 
-- Redirects `.org`, `.de`, `.at` → `https://newlifesolution.eu/` (301) bei Helloly. `www` läuft bereits über Caddy.
-- Tailscale-OAuth-Client `github-actions-nls` mit Scope `Auth Keys: Write` und ACL-Eintrag fehlt.
-- GitHub Secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `CLOUDFLARE_TUNNEL_TOKEN` fehlen.
-- `cloudflared`-Container ist vorbereitet, aber noch nicht gestartet (Domain liefert daher 530).
-- Tailscale-OAuth-Client und die drei GitHub Secrets fehlen noch.
+- Tailscale-OAuth-Client `github-actions-nls` muss widerrufen und neu erzeugt werden: Die Credentials wurden im Chat sichtbar gemacht und werden daher nicht verwendet. Der manuelle Server-Workflow bleibt bis dahin aus.
+- DMARC/DKIM erst nach Abstimmung mit dem Mail-Anbieter.
+- Rechtliche Restangaben (Registereintrag, USt-IdNr., weitere Standorte) folgen nach Gründung/Freigabe.
 
 ## Sicherheitsentscheidungen
 
 - Kein Self-Hosted Runner auf `vhnls`: Workflow-Code würde sonst auf dem Produktionsserver ausführen.
 - GitHub-hosted Runner + Tailscale OAuth Client mit kurzlebigem/ephemeralem CI-Node.
-- OAuth-Client `github-actions-nls`, Scope `Auth Keys: Write`, Tag `tag:ci`.
-- ACL:
+- OAuth-Client `github-actions-nls`, Scopes `Devices Core Write` und `Keys Auth Keys Write`, Tag `tag:ci` in beiden Tag-Feldern.
+- ACL (grants-Syntax):
   ```json
-  {"action": "accept", "src": ["tag:ci"], "dst": ["vhnls:22"]}
+  {"src": ["tag:ci"], "dst": ["100.107.167.44"], "ip": ["tcp:22"]}
   ```
 - SSH-Deploy-Key ist auf Tailnet-IPs und ohne PTY/Forwarding beschränkt.
 - Kein eingehender Traffic zu `vhnls` nötig; `cloudflared` baut nur ausgehend auf.
-- Tunnel-Token niemals in Chat, Repo, Logs oder Doku schreiben.
+- Token niemals in Chat, Repo, Logs oder Doku schreiben.
+
+## Server-Konfiguration
+
+`/home/admindominik/nls_website/docker-compose.yml`, Service `cloudflared`:
+
+```yaml
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nls-cloudflared
+    network_mode: host
+    restart: unless-stopped
+    user: "1001:1001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    command: tunnel --no-autoupdate run
+    env_file:
+      - ./cloudflared/token.env
+```
+
+`/home/admindominik/nls_website/cloudflared/token.env` enthält genau eine Zeile:
+
+```text
+TUNNEL_TOKEN=<token>
+```
+
+Nach Token-Änderungen nie nur `docker compose restart` verwenden — `env_file`-Werte werden dabei nicht übernommen. Stattdessen:
+
+```bash
+cd /home/admindominik/nls_website
+docker compose up -d --force-recreate cloudflared
+docker compose logs --tail=30 cloudflared
+```
 
 ## Offene Schritte für den User
 
-### 1. Cloudflare-DNS
+### 1. Tailscale-OAuth neu erzeugen
 
-Erledigt: Tunnel-Records für `@` und `www`, MX/TXT unverändert, `autodiscover` DNS only.
+1. Tailscale → **Settings → Trust Credentials** → Client `github-actions-nls` löschen/widerrufen.
+2. Neu anlegen mit `Devices Core Write`, `Keys Auth Keys Write` und `tag:ci` in beiden Tag-Feldern.
+3. Client ID und Secret nur lokal speichern, nicht im Chat posten.
+4. Danach Bescheid geben: Ich setze die Secrets neu und starte den manuellen Server-Workflow.
 
-### 2. Redirects
+### 2. DMARC/DKIM
 
-`www.newlifesolution.eu → https://newlifesolution.eu/` läuft über Caddy auf `vhnls`.
-
-| Quelle | Ziel | Typ |
-|---|---|---|
-| `newlifesolution.org` | `https://newlifesolution.eu/` | 301 |
-| `newlifesolution.de` | `https://newlifesolution.eu/` | 301 |
-| `newlifesolution.at` | `https://newlifesolution.eu/` | 301 |
-
-Direkt bei Helloly im DNS-Editor als URL-Weiterleitung setzen.
-
-### 3. Tailscale
-
-- OAuth-Client `github-actions-nls` mit `Auth Keys: Write` anlegen.
-- ACL wie oben ergänzen.
-- Aktives Profil auf diesem PC: `DMoame@github`.
-
-### 4. Secrets setzen
-
-Danach von diesem PC aus ausführen:
-
-```bash
-bash /tmp/opencode/nls_setup_secrets.sh
-```
-
-Das Skript fragt verdeckt nach:
-
-1. `TS_OAUTH_CLIENT_ID`
-2. `TS_OAUTH_SECRET`
-3. `CLOUDFLARE_TUNNEL_TOKEN`
-
-Es setzt die GitHub Secrets, schreibt den Tunnel-Token nach `/home/admindominik/nls_website/cloudflared/token.env` und startet den `cloudflared`-Container. Danach den lokalen Private-Key unter `/tmp/opencode/nls_deploy_key` löschen:
-
-```bash
-rm -f /tmp/opencode/nls_deploy_key /tmp/opencode/nls_deploy_key.pub
-```
+Später mit dem Mail-Anbieter abstimmen. Aktuell sind SPF, MX und `MS=ms35791483` aktiv.
 
 ## Fortsetzung durch den Assistenten
 
 1. `tailscale status` und `ssh admindominik@vhnls` prüfen.
 2. Auf dem Server prüfen:
    ```bash
-   cd /home/admindominik/nls_website
-   docker compose ps
-   docker compose logs --tail=30 cloudflared
+   docker compose -f /home/admindominik/nls_website/docker-compose.yml ps
+   docker compose -f /home/admindominik/nls_website/docker-compose.yml logs --tail=30 cloudflared
    curl -sSI http://127.0.0.1:8080/
    ```
-3. Repo ist öffentlich, Commit `60e40ec` ist gepusht; der Pages-Deploy-Lauf war erfolgreich.
-4. GitHub Actions-Logs prüfen; der Server-Workflow wird nur manuell gestartet.
-5. Verifikation:
+3. Nach OAuth-Rotation Secrets setzen und Server-Workflow manuell starten:
+   ```bash
+   gh workflow run deploy-server.yml --repo DMoame/nls_website
+   ```
+4. Final verifizieren:
    ```bash
    curl -sSI https://newlifesolution.eu/
    curl -sSI -L https://www.newlifesolution.eu/
@@ -109,23 +118,3 @@ rm -f /tmp/opencode/nls_deploy_key /tmp/opencode/nls_deploy_key.pub
    curl -sSI -L https://newlifesolution.at/
    curl -sSI https://dmoame.github.io/nls_website/
    ```
-
-## Tailscale-Hinweise
-
-- Aktives Profil: `dmoame.github` / `DMoame@github`.
-- Profilwechsel:
-  ```bash
-  tailscale switch --list
-  tailscale switch DMoame@github
-  tailscale switch lasernova@github
-  ```
-
-## Fallback ohne Cloudflare
-
-Nur wenn ausdrücklich gewünscht: A-Records der Domains auf die öffentliche Router-IP setzen, Port 80/443 an `vhnls` weiterleiten und Caddy direkt TLS mit Let’s Encrypt machen. Das würde den Origin öffentlich sichtbar machen und DDoS/Scans zulassen; aktuell **nicht** vorgesehen.
-
-## Bekannte Kleinigkeiten
-
-- Caddy meldet beim Start einen Format-Hinweis zur `Caddyfile`; funktional irrelevant.
-- `npm run lint` nutzt `oxlint` und ist bei Erfolg still.
-- Registereintrag/USt-IdNr. und die Angaben zum Schweizer Standort folgen nach Gründung.
