@@ -31,7 +31,7 @@ Stand: 2026-11-27. Diese Datei ist die Source of Truth für Cloudflare, DNS, Sec
 
 - Tailscale-OAuth-Client `github-actions-nls` muss widerrufen und neu erzeugt werden: Die Credentials wurden im Chat sichtbar gemacht und werden daher nicht verwendet. Der manuelle Server-Workflow bleibt bis dahin aus.
 - DMARC/DKIM erst nach Abstimmung mit dem Mail-Anbieter.
-- Rechtliche Restangaben (Registereintrag, USt-IdNr., weitere Standorte) folgen nach Gründung/Freigabe.
+- Rechtliche Angaben: New Life Solution ist in Gründung; eine juristische Person existiert derzeit nicht. Registereintrag, USt-IdNr., weitere Standorte und AGB folgen erst nach Gründung/Freigabe.
 
 ## Sicherheitsentscheidungen
 

@@ -38,4 +38,4 @@ npm run lint
 - `src/assets/torsten-duerr.png`, `src/assets/christopher-tapley.jpg` – Fotos des Führungsteams
 - `src/assets/nls-logo.png` – Logo
 
-Impressum und Datenschutz enthalten die übermittelten Angaben; Registereintrag/USt-IdNr. und die Angaben zum Schweizer Standort folgen nach Gründung. AGB sind bis zur Gründung aus Navigation und Routing entfernt.
+Impressum und Datenschutz enthalten die übermittelten Angaben und weisen auf den Gründungsstatus hin; eine juristische Person existiert derzeit nicht. Registereintrag, USt-IdNr., weitere Standorte und AGB folgen nach Gründung/Freigabe.

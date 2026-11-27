@@ -201,7 +201,7 @@ export default function Layout() {
           </div>
 
           <div className="footer-bottom">
-            <p>© {currentYear} New Life Solution. Alle Rechte vorbehalten.</p>
+            <p>© {currentYear} New Life Solution (in Gründung). Alle Rechte vorbehalten.</p>
             <div className="footer-bottom__links">
               {legalLinks.map((link) => (
                 <Link key={link.to} to={link.to}>

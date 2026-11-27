@@ -14,7 +14,7 @@ Inhalte auf Deutsch. Primärdomain: https://newlifesolution.eu/ (Hosting auf `vh
 - **Prinzip/Positionierung:** Beteiligung → Entwicklung → Wachstum; purpose-driven Unternehmensplattform/Infrastruktur & Netzwerk für Gründer; stärkenorientiertes, flexibles Arbeitsmodell; wirtschaftliche Stärke ermöglicht gesellschaftliche Wirkung (Vaterhaus/New Life Solution Purpose).
 - **Phasing:** News sowie „Investments/Portfolio“ und „Karriere/Offene Stellen“ erst in späterer Phase (nach operativem Start). Erste Version = Kernseiten gemäß Folie 22.
 - **Design:** noch offen; bisheriges Farbkonzept ggf. übernehmen (ursprünglich für Office, Wirkung auf Website prüfen). **Keine Clipart/KI-Bilder** – in Entwürfen Platzhalter verwenden, bis geeignete Bildoptionen feststehen.
-- **Rechtliches:** Impressum/Datenschutz/AGB (Inhalte TBD), nur essenzielle Cookies.
+- **Rechtliches:** Impressum/Datenschutz (Inhalte TBD), keine AGB bis Gründung; New Life Solution ist in Gründung, eine juristische Person existiert derzeit nicht; nur essenzielle Cookies.
 - Inhalte daran ausrichten; keine Fakten erfinden. Rechtstexte sind Platzhalter bis zur Freigabe.
 
 ## Befehle

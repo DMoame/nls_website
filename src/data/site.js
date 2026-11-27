@@ -223,31 +223,37 @@ export const contactLocations = [
 export const legalPages = {
   impressum: {
     title: 'Impressum',
-    intro: 'Anbieterkennzeichnung und verantwortliche Ansprechpartner von New Life Solution.',
+    intro:
+      'Anbieterkennzeichnung und verantwortliche Ansprechpartner für die Website New Life Solution (in Gründung).',
     sections: [
       {
-        heading: 'Angaben',
-        paragraphs: ['New Life Solution', 'Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
+        heading: 'Angaben zur Website',
+        paragraphs: [
+          'New Life Solution (in Gründung)',
+          'Kronbichl 398',
+          'A-6232 Münster/Tirol',
+          'Österreich',
+        ],
       },
       {
-        heading: 'Kontakt',
+        heading: 'Verantwortlicher Anbieter',
         paragraphs: [
+          'Torsten Dürr',
+          'Kronbichl 398, A-6232 Münster/Tirol, Österreich',
           'E-Mail: Torsten.Duerr@NewLifeSolution.eu',
           'Telefon: 0043 677 64840655',
         ],
       },
       {
-        heading: 'Vertretungsberechtigt',
-        paragraphs: ['Torsten Dürr (CEO)'],
-      },
-      {
-        heading: 'Registereintrag & Umsatzsteuer',
-        paragraphs: ['Angaben folgen nach der Gründung.'],
+        heading: 'Gründungsstatus',
+        paragraphs: [
+          'Eine juristische Person unter der Bezeichnung New Life Solution besteht derzeit nicht. Angaben zu Registereintrag und Umsatzsteuer-Identifikationsnummer werden nach der Gründung ergänzt.',
+        ],
       },
       {
         heading: 'Verantwortlich für den Inhalt',
         paragraphs: [
-          'Christopher Tapley (CMO)',
+          'Christopher Tapley',
           'E-Mail: Christopher.Tapley@NewLifeSolution.eu',
         ],
       },
@@ -256,12 +262,13 @@ export const legalPages = {
   datenschutz: {
     title: 'Datenschutz',
     intro:
-      'Informationen nach Art. 13 DSGVO und § 165 Abs. 3 TKG 2021 für die Website von New Life Solution.',
+      'Informationen nach Art. 13 DSGVO und § 165 Abs. 3 TKG 2021 für die Website New Life Solution (in Gründung).',
     sections: [
       {
         heading: 'Verantwortlicher und Geltungsbereich',
         paragraphs: [
-          'Verantwortlich für die Datenverarbeitung: New Life Solution, Kronbichl 398, A-6232 Münster/Tirol, Österreich.',
+          'Verantwortlicher im Sinne von Art. 4 Nr. 7 DSGVO: Torsten Dürr, Kronbichl 398, A-6232 Münster/Tirol, Österreich.',
+          'Die Website wird unter der Bezeichnung „New Life Solution“ betrieben. Eine juristische Person mit dieser Bezeichnung existiert derzeit nicht.',
           'Kontakt: Torsten.Duerr@NewLifeSolution.eu, Telefon 0043 677 64840655.',
           'Diese Erklärung gilt für https://newlifesolution.eu/ und den Mirror https://dmoame.github.io/nls_website/. Stand: 27. November 2026.',
         ],
@@ -269,7 +276,7 @@ export const legalPages = {
       {
         heading: 'Grundsätze der Verarbeitung',
         paragraphs: [
-          'Wir verarbeiten personenbezogene Daten nur, soweit dies für den Betrieb der Website, die Beantwortung von Anfragen oder zur Wahrung berechtigter Interessen erforderlich ist. Dabei gelten Zweckbindung und Datenminimierung nach Art. 5 DSGVO.',
+          'Personenbezogene Daten werden nur verarbeitet, soweit dies für den Betrieb der Website, die Beantwortung von Anfragen oder zur Wahrung berechtigter Interessen erforderlich ist. Dabei gelten Zweckbindung und Datenminimierung nach Art. 5 DSGVO.',
           'Es findet kein Tracking, keine Profilbildung und keine automatisierte Entscheidungsfindung im Sinne des Art. 22 DSGVO statt.',
         ],
       },
@@ -283,8 +290,8 @@ export const legalPages = {
       {
         heading: 'Hosting und Drittlandübermittlung',
         paragraphs: [
-          'Die Hauptseite wird über Cloudflare und einen Cloudflare Tunnel von einem eigenen Server in Österreich ausgeliefert. Cloudflare, Inc. (USA) verarbeitet Verbindungsdaten als Auftragsverarbeiter. Für Übermittlungen in die USA stützt sich Cloudflare auf den EU-U.S. Data Privacy Framework und die EU-Standardvertragsklauseln im Data Processing Addendum.',
-          'Der Mirror wird über GitHub Pages ausgeliefert. GitHub, Inc. (USA) verarbeitet dabei ebenfalls Verbindungsdaten. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln im Data Processing Addendum von GitHub.',
+          'Die Hauptseite wird über Cloudflare und einen Cloudflare Tunnel von einem eigenen Server in Österreich ausgeliefert. Cloudflare, Inc. (USA) ist in die Auslieferung eingebunden und verarbeitet dabei Verbindungsdaten. Für Übermittlungen in die USA stützt sich Cloudflare auf den EU-U.S. Data Privacy Framework und die EU-Standardvertragsklauseln im Data Processing Addendum.',
+          'Der Mirror wird über GitHub Pages ausgeliefert. GitHub, Inc. (USA) ist in die Auslieferung des Mirrors eingebunden und verarbeitet dabei ebenfalls Verbindungsdaten. Für die Übermittlung in die USA gelten die EU-Standardvertragsklauseln im Data Processing Addendum von GitHub.',
           'Eine darüber hinausgehende Weitergabe an Dritte erfolgt nicht; gesetzliche Offenlegungspflichten bleiben unberührt.',
         ],
       },
@@ -304,8 +311,8 @@ export const legalPages = {
       {
         heading: 'Kontaktaufnahme',
         paragraphs: [
-          'Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir die übermittelten Kontaktdaten und Inhalte ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Vertragsanbahnung Art. 6 Abs. 1 lit. b DSGVO.',
-          'Für den E-Mail-Verkehr nutzen wir ein Postfach bei Microsoft Outlook; Microsoft verarbeitet Nachrichten transportbedingt. Die Angaben werden gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
+          'Wenn Sie per E-Mail oder Telefon kontaktieren, werden die übermittelten Kontaktdaten und Inhalte ausschließlich zur Bearbeitung der Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Vertragsanbahnung Art. 6 Abs. 1 lit. b DSGVO.',
+          'Für den E-Mail-Verkehr wird ein Postfach bei Microsoft Outlook genutzt; Microsoft verarbeitet Nachrichten transportbedingt. Die Angaben werden gelöscht, sobald der Zweck entfällt und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.',
         ],
       },
       {
