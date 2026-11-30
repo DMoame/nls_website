@@ -1,5 +1,6 @@
 export const showNews = false
-export const showPortfolioOnInvestments = false
+export const showSubpageSummaries = false
+export const showPortfolioOnInvestments = true
 
 export const navLinks = [
   {
@@ -199,7 +200,11 @@ export const homeSummaries = [
   },
 ]
 
-export const visibleHomeSummaries = homeSummaries.filter((item) => showNews || item.to !== '/news')
+export const visibleHomeSummaries = homeSummaries.filter(
+  (item) =>
+    (showNews || item.to !== '/news') &&
+    (showSubpageSummaries || !['/ansatz', '/portfolio'].includes(item.to)),
+)
 
 export const portfolioPreviewItems = [
   'Unternehmen und Geschäftsfelder',
@@ -207,10 +212,12 @@ export const portfolioPreviewItems = [
   'Entwicklung der Plattform',
 ]
 
+export const portfolioPreviewLink = { label: 'Zur Portfolio-Seite', to: '/portfolio' }
+
 export const contactLocations = [
   {
-    name: 'Hauptquartier',
-    addressLines: ['Kronbichl 398', 'A-6232 Münster/Tirol', 'Österreich'],
+    name: 'Headquarter Schweiz',
+    addressLines: ['[Adresse folgt]', 'Schweiz'],
     email: contactEmail,
     phone: '0043 677 64840655',
   },

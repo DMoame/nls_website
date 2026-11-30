@@ -1,7 +1,13 @@
+import ButtonLink from '../components/ButtonLink'
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import { comparison, portfolioPreviewItems, showPortfolioOnInvestments } from '../data/site'
+import {
+  comparison,
+  portfolioPreviewItems,
+  portfolioPreviewLink,
+  showPortfolioOnInvestments,
+} from '../data/site'
 
 export default function Investments() {
   return (
@@ -50,6 +56,9 @@ export default function Investments() {
                 </Reveal>
               ))}
             </div>
+            <ButtonLink to={portfolioPreviewLink.to} variant="ghost">
+              {portfolioPreviewLink.label}
+            </ButtonLink>
           </div>
         </section>
       ) : null}

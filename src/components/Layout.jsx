@@ -96,29 +96,15 @@ export default function Layout() {
 
           <nav className="main-nav" aria-label="Hauptnavigation">
             {visibleNavLinks.map((link) => (
-              <div className="nav-group" key={link.to}>
-                <NavLink
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `nav-link${isActive || isGroupActive(link) ? ' is-active' : ''}`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-                {link.children?.length ? (
-                  <div className="nav-sublinks">
-                    {link.children.map((child) => (
-                      <NavLink
-                        key={child.to}
-                        to={child.to}
-                        className={({ isActive }) => `nav-sublink${isActive ? ' is-active' : ''}`}
-                      >
-                        {child.label}
-                      </NavLink>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `nav-link${isActive || isGroupActive(link) ? ' is-active' : ''}`
+                }
+              >
+                {link.label}
+              </NavLink>
             ))}
             <a href={contactHref} className="nav-link">
               Kontakt
@@ -151,27 +137,13 @@ export default function Layout() {
       >
         <nav className="mobile-nav__links" aria-label="Mobile Navigation">
           {visibleNavLinks.map((link) => (
-            <div className="mobile-nav__group" key={link.to}>
-              <Link className="mobile-nav__primary" to={link.to} onClick={() => setMenuOpen(false)}>
-                {link.label}
-              </Link>
-              {link.children?.length ? (
-                <div className="mobile-nav__sublinks">
-                  {link.children.map((child) => (
-                    <Link key={child.to} to={child.to} onClick={() => setMenuOpen(false)}>
-                      {child.label}
-                      <span>↳</span>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
+            <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
+              {link.label}
+            </Link>
           ))}
-          <div className="mobile-nav__group">
-            <a className="mobile-nav__primary" href={contactHref} onClick={() => setMenuOpen(false)}>
-              Kontakt
-            </a>
-          </div>
+          <a href={contactHref} onClick={() => setMenuOpen(false)}>
+            Kontakt
+          </a>
         </nav>
         <div className="mobile-nav__meta">
           <span>New Life Solution</span>
@@ -200,15 +172,6 @@ export default function Layout() {
                 {visibleNavLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to}>{link.label}</Link>
-                    {link.children?.length ? (
-                      <ul className="footer-sublinks">
-                        {link.children.map((child) => (
-                          <li key={child.to}>
-                            <Link to={child.to}>{child.label}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
                   </li>
                 ))}
                 <li>
