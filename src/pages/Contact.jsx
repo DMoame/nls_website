@@ -70,7 +70,9 @@ export default function Contact() {
                   </Reveal>
                 ))}
               </div>
-              <p className="contact-note">Angaben zu weiteren Standorten folgen.</p>
+              <p className="contact-note">
+                Weitere Standorte: [Standort 2] – Angaben sind Platzhalter und werden ergänzt.
+              </p>
             </div>
 
             <Reveal className="form-panel">

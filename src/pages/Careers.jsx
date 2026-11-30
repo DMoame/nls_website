@@ -1,7 +1,6 @@
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import { employeeBenefits } from '../data/site'
 
 export default function Careers() {
   return (
@@ -35,24 +34,14 @@ export default function Careers() {
             title={<>Entwicklung in einer <em>starken Gruppe.</em></>}
             lede="Gruppenübergreifende Möglichkeiten, geteiltes Wissen und Raum für unternehmerisches Handeln."
           />
-          <div className="split">
-            <Reveal className="card">
-              <h3 className="card__title">Was die Gruppe ermöglicht</h3>
-              <ul className="arrow-list">
-                {employeeBenefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal className="card" delay={100}>
-              <h3 className="card__title">Haltung</h3>
-              <p className="card__text">
-                Gabenorientiert, flexibel, unternehmerisch, gruppenübergreifend, entwicklungs- und
-                werteorientiert – mit dem Ziel, wirtschaftlichen Erfolg und gesellschaftliche Wirkung
-                zu verbinden.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal className="card">
+            <h3 className="card__title">Haltung</h3>
+            <p className="card__text">
+              Fähigkeitenorientiert, flexibel, unternehmerisch, gruppenübergreifend, entwicklungs- und
+              werteorientiert – mit dem Ziel, wirtschaftlichen Erfolg und gesellschaftliche Wirkung zu
+              verbinden.
+            </p>
+          </Reveal>
         </div>
       </section>
 

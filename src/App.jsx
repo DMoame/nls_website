@@ -11,6 +11,7 @@ import LegalPage from './pages/LegalPage'
 import News from './pages/News'
 import NotFound from './pages/NotFound'
 import Portfolio from './pages/Portfolio'
+import { showNews } from './data/site'
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
@@ -35,7 +36,7 @@ export default function App() {
           <Route path="karriere" element={<Careers />} />
           <Route path="karriere/warum-bei-nls" element={<Careers />} />
           <Route path="karriere/offene-stellen" element={<Careers />} />
-          <Route path="news" element={<News />} />
+          {showNews ? <Route path="news" element={<News />} /> : null}
           <Route path="kontakt" element={<Contact />} />
           <Route path="impressum" element={<LegalPage slug="impressum" />} />
           <Route path="datenschutz" element={<LegalPage slug="datenschutz" />} />

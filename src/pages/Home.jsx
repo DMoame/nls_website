@@ -3,7 +3,7 @@ import ButtonLink from '../components/ButtonLink'
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import { homeSummaries, principle } from '../data/site'
+import { principle, visibleHomeSummaries } from '../data/site'
 
 export default function Home() {
   return (
@@ -68,7 +68,7 @@ export default function Home() {
             lede="Kurze Zusammenfassungen der Hauptseiten – für einen schnellen Einstieg. Details finden Sie auf den jeweiligen Seiten."
           />
           <div className="summary-grid">
-            {homeSummaries.map((item, index) => (
+            {visibleHomeSummaries.map((item, index) => (
               <Reveal key={item.to} className="summary-card" delay={index * 60}>
                 <h2>{item.title}</h2>
                 <p>{item.text}</p>

@@ -1,7 +1,7 @@
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import { comparison, investmentArguments } from '../data/site'
+import { comparison, portfolioPreviewItems, showPortfolioOnInvestments } from '../data/site'
 
 export default function Investments() {
   return (
@@ -22,30 +22,37 @@ export default function Investments() {
           <div className="page-hero__aside">
             <p className="lede">
               Ein Investment ermöglicht nicht nur die Beteiligung an einem Unternehmen, sondern am
-              Aufbau einer langfristig wachsenden Unternehmensplattform.
+              Aufbau einer langfristig wachsenden Unternehmensplattform. Aktiver Wertaufbau,
+              Diversifikation und mehrere Wachstumspfade entstehen innerhalb einer gemeinsamen
+              Plattform.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            eyebrow="Gründe"
-            title={<>Warum in New Life Solution <em>investieren?</em></>}
-            lede="Aktiver Wertaufbau, Diversifikation und mehrere Wachstumspfade innerhalb einer gemeinsamen Plattform."
-          />
-          <div className="argument-grid">
-            {investmentArguments.map((argument, index) => (
-              <Reveal key={argument.number} className="argument" delay={index * 80}>
-                <span className="argument__num">{argument.number}</span>
-                <h3>{argument.title}</h3>
-                <p>{argument.text}</p>
-              </Reveal>
-            ))}
+      {showPortfolioOnInvestments ? (
+        <section className="section" id="portfolio">
+          <div className="container">
+            <SectionHead
+              eyebrow="Portfolio"
+              title={
+                <>
+                  Unternehmen, die gemeinsam <em>mehr erreichen.</em>
+                </>
+              }
+              lede="Portfolio im Aufbau. Ein Einblick in Unternehmen und Geschäftsfelder der Gruppe. Weitere Inhalte folgen, sobald die operative Phase gestartet ist."
+            />
+            <div className="info-grid">
+              {portfolioPreviewItems.map((item) => (
+                <Reveal key={item} className="info-card">
+                  <h3>{item}</h3>
+                  <p>Inhalte werden in einer späteren Phase ergänzt.</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section className="section section--paper">
         <div className="container">

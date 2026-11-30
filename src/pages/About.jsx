@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import { leadership } from '../data/leadership'
 import {
+  aboutIndexLinks,
   companyBenefits,
   differentiators,
   employeeBenefits,
@@ -12,16 +14,6 @@ import {
   purposePoints,
   strengthPoints,
 } from '../data/site'
-
-const sectionsNav = [
-  { id: 'anders', label: 'Was New Life Solution anders macht?' },
-  { id: 'prinzip', label: 'Das Prinzip von New Life Solution' },
-  { id: 'flexibilitaet', label: 'Flexibilität als Vorteil' },
-  { id: 'vision', label: 'Unsere Vision: Ein wachsendes Wirkungs- und Wirtschaftssystem' },
-  { id: 'team', label: 'Team' },
-]
-
-import { useEffect } from 'react'
 
 export default function About({ section }) {
   useEffect(() => {
@@ -57,14 +49,19 @@ export default function About({ section }) {
 
       <section className="section section--tight section--paper">
         <div className="container">
-          <p className="eyebrow">Bereiche auf dieser Seite</p>
-          <ul className="subnav-list">
-            {sectionsNav.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
+          <div className="page-index">
+            <div className="page-index__heading">
+              <span className="page-index__badge">Ansatz</span>
+              <span className="eyebrow">Auf dieser Seite</span>
+            </div>
+            <ol className="page-index__list">
+              {aboutIndexLinks.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="lede" style={{ marginTop: '1rem' }}>
             Direkte Unterseiten:{' '}
             <Link to="/ueber-uns/ansatz" className="text-link">Ansatz (anders)</Link>{' '}

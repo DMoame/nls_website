@@ -1,11 +1,33 @@
+export const showNews = false
+export const showPortfolioOnInvestments = false
+
 export const navLinks = [
-  { label: 'Über uns', to: '/ueber-uns' },
-  { label: 'Ansatz', to: '/ansatz' },
+  {
+    label: 'Über uns',
+    to: '/ueber-uns',
+    children: [{ label: 'Ansatz', to: '/ansatz' }],
+  },
   { label: 'Für Unternehmer', to: '/fuer-unternehmer' },
-  { label: 'Investments', to: '/investments' },
-  { label: 'Portfolio', to: '/portfolio' },
+  {
+    label: 'Investments',
+    to: '/investments',
+    children: [{ label: 'Portfolio', to: '/portfolio' }],
+  },
   { label: 'Karriere', to: '/karriere' },
   { label: 'News', to: '/news' },
+]
+
+export const visibleNavLinks = navLinks.filter((link) => showNews || link.to !== '/news')
+
+export const aboutIndexLinks = [
+  { id: 'team', label: 'Team' },
+  { id: 'anders', label: 'Was die NLS Holding anders macht?' },
+  { id: 'prinzip', label: 'Das Prinzip der NLS Holding' },
+  { id: 'flexibilitaet', label: 'Flexibilität als Vorteil' },
+  {
+    id: 'vision',
+    label: 'Unsere Vision: Ein wachsendes Wirkungs- und Wirtschaftssystem',
+  },
 ]
 
 export const legalLinks = [
@@ -74,19 +96,6 @@ export const employeeBenefits = [
   'Größere Gestaltungsmöglichkeiten',
 ]
 
-export const founderChallenges = [
-  'Recht',
-  'Finanzen',
-  'Controlling',
-  'Finanzierung',
-  'IT',
-  'HR',
-  'Marketing',
-  'Einkauf',
-  'Prozesse',
-  'Organisation',
-]
-
 export const support = [
   {
     title: 'Kapital',
@@ -119,29 +128,6 @@ export const support = [
   {
     title: 'Operative Expertise',
     text: 'Praktische Unterstützung dort, wo sie im Alltag den Unterschied macht.',
-  },
-]
-
-export const investmentArguments = [
-  {
-    number: '01',
-    title: 'Konkrete Ausgangsbasis',
-    text: 'Kein abstraktes Versprechen, sondern bestehende Unternehmen und eine klare Plattformstrategie.',
-  },
-  {
-    number: '02',
-    title: 'Diversifikation',
-    text: 'Mehrere Unternehmen, mehrere Wachstumspfade und ein breiteres Risikoprofil als ein Einzelinvestment.',
-  },
-  {
-    number: '03',
-    title: 'Aktiver Wertaufbau',
-    text: 'Wert entsteht nicht nur in einzelnen Unternehmen, sondern durch ihre Verbindung und gemeinsame Entwicklung.',
-  },
-  {
-    number: '04',
-    title: 'Wachstumspotenzial',
-    text: 'Die Plattform schafft Zugang zu weiteren Akquisitionen, neuen Geschäftsfeldern und Talententwicklung.',
   },
 ]
 
@@ -211,6 +197,14 @@ export const homeSummaries = [
     to: '/kontakt',
     text: 'Standorte und Kontaktmöglichkeiten für den direkten Austausch.',
   },
+]
+
+export const visibleHomeSummaries = homeSummaries.filter((item) => showNews || item.to !== '/news')
+
+export const portfolioPreviewItems = [
+  'Unternehmen und Geschäftsfelder',
+  'Kompetenzen und Synergien im Verbund',
+  'Entwicklung der Plattform',
 ]
 
 export const contactLocations = [

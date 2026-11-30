@@ -3,7 +3,6 @@ import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import {
   companyBenefits,
-  differentiators,
   employeeBenefits,
   principle,
   strengthPoints,
@@ -30,24 +29,6 @@ export default function Approach() {
               Beteiligung mit aktiver Unternehmensentwicklung. New Life Solution verbindet
               Unternehmertum, Menschen, Kapital und Wirkung zu einem gemeinsamen System.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            eyebrow="Unterschied"
-            title={<>Elemente, die sonst <em>getrennt bleiben.</em></>}
-            lede="Was New Life Solution besonders macht, ist die Verbindung von Beteiligung, aktiver Entwicklung und gemeinsamer Infrastruktur."
-          />
-          <div className="info-grid">
-            {differentiators.map((item) => (
-              <Reveal key={item.title} className="info-card">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>

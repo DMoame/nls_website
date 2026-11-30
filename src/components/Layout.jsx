@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { contactEmail, legalLinks, navLinks } from '../data/site'
+import { contactEmail, legalLinks, visibleNavLinks } from '../data/site'
 import ButtonLink from './ButtonLink'
 import Logo from './Logo'
 
@@ -55,6 +55,7 @@ function CookieBanner() {
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -79,6 +80,9 @@ export default function Layout() {
     }
   }, [menuOpen])
 
+  const isGroupActive = (link) =>
+    pathname === link.to || Boolean(link.children?.some((child) => pathname === child.to))
+
   return (
     <>
       <ScrollToTop />
@@ -91,14 +95,30 @@ export default function Layout() {
           <Logo onClick={() => setMenuOpen(false)} />
 
           <nav className="main-nav" aria-label="Hauptnavigation">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
-              >
-                {link.label}
-              </NavLink>
+            {visibleNavLinks.map((link) => (
+              <div className="nav-group" key={link.to}>
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `nav-link${isActive || isGroupActive(link) ? ' is-active' : ''}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+                {link.children?.length ? (
+                  <div className="nav-sublinks">
+                    {link.children.map((child) => (
+                      <NavLink
+                        key={child.to}
+                        to={child.to}
+                        className={({ isActive }) => `nav-sublink${isActive ? ' is-active' : ''}`}
+                      >
+                        {child.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             ))}
             <a href={contactHref} className="nav-link">
               Kontakt
@@ -130,14 +150,28 @@ export default function Layout() {
         aria-hidden={!menuOpen}
       >
         <nav className="mobile-nav__links" aria-label="Mobile Navigation">
-          {navLinks.map((link) => (
-            <Link key={link.to} to={link.to} onClick={() => setMenuOpen(false)}>
-              {link.label}
-            </Link>
+          {visibleNavLinks.map((link) => (
+            <div className="mobile-nav__group" key={link.to}>
+              <Link className="mobile-nav__primary" to={link.to} onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </Link>
+              {link.children?.length ? (
+                <div className="mobile-nav__sublinks">
+                  {link.children.map((child) => (
+                    <Link key={child.to} to={child.to} onClick={() => setMenuOpen(false)}>
+                      {child.label}
+                      <span>↳</span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ))}
-          <a href={contactHref} onClick={() => setMenuOpen(false)}>
-            Kontakt
-          </a>
+          <div className="mobile-nav__group">
+            <a className="mobile-nav__primary" href={contactHref} onClick={() => setMenuOpen(false)}>
+              Kontakt
+            </a>
+          </div>
         </nav>
         <div className="mobile-nav__meta">
           <span>New Life Solution</span>
@@ -163,9 +197,18 @@ export default function Layout() {
             <div className="footer-col">
               <h4>Navigation</h4>
               <ul>
-                {navLinks.map((link) => (
+                {visibleNavLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to}>{link.label}</Link>
+                    {link.children?.length ? (
+                      <ul className="footer-sublinks">
+                        {link.children.map((child) => (
+                          <li key={child.to}>
+                            <Link to={child.to}>{child.label}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </li>
                 ))}
                 <li>

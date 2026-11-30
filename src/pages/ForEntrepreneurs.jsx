@@ -1,7 +1,7 @@
 import PageMeta from '../components/PageMeta'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
-import { founderChallenges, support } from '../data/site'
+import { support } from '../data/site'
 
 export default function ForEntrepreneurs() {
   return (
@@ -28,31 +28,12 @@ export default function ForEntrepreneurs() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <SectionHead
-            eyebrow="Herausforderungen"
-            title={<>Was Gründer alles <em>gleichzeitig</em> lösen müssen.</>}
-            lede="Kompetenzen, die mit der ursprünglichen Idee oft wenig zu tun haben – hier setzt die Gruppe an."
-          />
-          <Reveal>
-            <ul className="chip-grid">
-              {founderChallenges.map((challenge) => (
-                <li className="chip" key={challenge}>
-                  {challenge}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="section section--paper" id="infrastruktur">
         <div className="container">
           <SectionHead
             eyebrow="Infrastruktur"
             title={<>New Life Solution als <em>Infrastruktur für Gründer.</em></>}
-            lede="Zentrale Kompetenzen und ein Netzwerk, das Unternehmen innerhalb der Gruppe unterstützt."
+            lede="Kompetenzen, die mit der ursprünglichen Idee oft wenig zu tun haben, müssen Gründer mühsam selbst aufbauen. New Life Solution bündelt zentrale Kompetenzen und ein Netzwerk, das Unternehmen innerhalb der Gruppe unterstützt."
           />
           <div className="support-grid">
             {support.map((item, index) => (
@@ -66,18 +47,13 @@ export default function ForEntrepreneurs() {
       </section>
 
       <section className="section">
-        <div className="container split">
+        <div className="container">
           <Reveal>
             <p className="eyebrow">Netzwerk</p>
             <h2 className="section-title">Netzwerk statt <em>Einzelkämpfertum.</em></h2>
             <p className="lede">
               Ein Unternehmen innerhalb einer Gruppe hat Zugang zu Erfahrungen, Menschen und
               Ressourcen anderer Unternehmen – für schnellere Entwicklung und geteiltes Wissen.
-            </p>
-          </Reveal>
-          <Reveal delay={100} className="card">
-            <h3 className="card__title">Gemeinsam Perspektiven schaffen</h3>
-            <p className="card__text">
               Unternehmerische Verantwortung bleibt bei den Menschen, die das Geschäft führen. Die
               Gruppe schafft den Rahmen, in dem Unternehmen wachsen können.
             </p>
