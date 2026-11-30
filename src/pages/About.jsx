@@ -149,7 +149,7 @@ export default function About({ section }) {
           <div className="split">
             <Reveal className="card">
               <h3 className="card__title">Für Unternehmen</h3>
-              <ul className="arrow-list">
+              <ul className="bullet-list">
                 {companyBenefits.map((benefit) => (
                   <li key={benefit}>{benefit}</li>
                 ))}
@@ -157,7 +157,7 @@ export default function About({ section }) {
             </Reveal>
             <Reveal className="card" delay={100}>
               <h3 className="card__title">Für Mitarbeitende</h3>
-              <ul className="arrow-list">
+              <ul className="bullet-list">
                 {employeeBenefits.map((benefit) => (
                   <li key={benefit}>{benefit}</li>
                 ))}
