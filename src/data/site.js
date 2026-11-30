@@ -22,8 +22,8 @@ export const visibleNavLinks = navLinks.filter((link) => showNews || link.to !==
 
 export const aboutIndexLinks = [
   { id: 'team', label: 'Team' },
-  { id: 'anders', label: 'Was die NLS Holding anders macht?' },
-  { id: 'prinzip', label: 'Das Prinzip der NLS Holding' },
+  { id: 'anders', label: 'Was New Life Solution anders macht?' },
+  { id: 'prinzip', label: 'Das Prinzip von New Life Solution' },
   { id: 'flexibilitaet', label: 'Flexibilität als Vorteil' },
   {
     id: 'vision',
@@ -153,7 +153,7 @@ export const loop = [
   'Mehr Wertschöpfung',
   'Mehr Kompetenzen',
   'Mehr Arbeits- und Entwicklungsmöglichkeiten',
-  'Stärkere Holding',
+  'Stärkere Gruppe',
   'Mehr gesellschaftliche Wirkung',
 ]
 
@@ -166,7 +166,7 @@ export const homeSummaries = [
   {
     title: 'Ansatz',
     to: '/ansatz',
-    text: 'Was die New Life Solution Holding anders macht: Prinzip, stärkenorientiertes Arbeiten und Flexibilität als Vorteil.',
+    text: 'Was New Life Solution anders macht: Prinzip, stärkenorientiertes Arbeiten und Flexibilität als Vorteil.',
   },
   {
     title: 'Für Unternehmer',

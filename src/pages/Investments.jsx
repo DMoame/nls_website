@@ -68,7 +68,7 @@ export default function Investments() {
           <SectionHead
             eyebrow="Vergleich"
             title={<>New Life Solution statt <em>Einzelinvestment.</em></>}
-            lede="Die Holding schafft zusätzliche Möglichkeiten gegenüber einem direkten Investment in ein Einzelunternehmen."
+            lede="New Life Solution schafft zusätzliche Möglichkeiten gegenüber einem direkten Investment in ein Einzelunternehmen."
           />
           <Reveal className="table-panel">
             <div className="table-wrap">

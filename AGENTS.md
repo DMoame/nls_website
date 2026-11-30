@@ -5,7 +5,7 @@ New Life Solution Website (New Life Solution by Vaterhaus). Vite + React 19 (Jav
 Inhalte auf Deutsch. Primärdomain: https://newlifesolution.eu/ (Hosting auf `vhnls` via Cloudflare Tunnel). GitHub Pages läuft zusätzlich als öffentlicher Mirror unter https://dmoame.github.io/nls_website/; Repo ist öffentlich.
 
 ## Inhaltsbasis (Quelle der Wahrheit)
-- `~/Downloads/Website-Konzept - NLS.pptx` – Struktur/Botschaften/Zielgruppen. **Folie 22 = Struktur-Vorgabe**, Folien 1–19 = provisorische Content-Ideen (auszuarbeiten). Folie 20 gute, Folie 21 schlechte Website-Beispiele (Holdings).
+- `~/Downloads/Website-Konzept - NLS.pptx` – Struktur/Botschaften/Zielgruppen. **Folie 22 = Struktur-Vorgabe**, Folien 1–19 = provisorische Content-Ideen (auszuarbeiten). Folie 20 gute, Folie 21 schlechte Website-Beispiele (Unternehmensgruppen).
 - `~/Downloads/NLS - Führungsteam_20260908.docx` – Führungsteam (Profile, Rollen, Kontakte, Bios, Bilder) als Basis für Seite „Über uns/Team“.
 - Briefing CJ Tapley (30.09.2026, an Dominik/Lukas/Torsten): erste einfache, sehr professionelle und schlichte Website (noch wenig Inhalt).
 

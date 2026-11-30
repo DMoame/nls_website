@@ -34,7 +34,7 @@ export default function News() {
             lede="Der Newsbereich wird nach dem operativen Start ausgebaut."
           />
           <div className="info-grid">
-            {['Entwicklung der Holding und ihrer Unternehmen', 'Menschen und Verantwortung', 'Gesellschaftliche Wirkung'].map((item) => (
+            {['Entwicklung von New Life Solution und der Unternehmen', 'Menschen und Verantwortung', 'Gesellschaftliche Wirkung'].map((item) => (
               <Reveal key={item} className="info-card">
                 <h3>{item}</h3>
                 <p>Beiträge werden hier veröffentlicht, sobald verfügbar.</p>

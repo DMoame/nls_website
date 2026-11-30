@@ -13,7 +13,7 @@ export default function Approach() {
     <>
       <PageMeta
         title="Ansatz"
-        description="Was die New Life Solution Holding anders macht: Prinzip, stärkenorientiertes Arbeiten und Flexibilität als Vorteil."
+        description="Was New Life Solution anders macht: Prinzip, stärkenorientiertes Arbeiten und Flexibilität als Vorteil."
       />
 
       <section className="page-hero">
@@ -21,7 +21,7 @@ export default function Approach() {
           <div>
             <p className="eyebrow">Ansatz</p>
             <h1 className="display">
-              Was die New Life Solution Holding <em>anders macht.</em>
+              Was New Life Solution <em>anders macht.</em>
             </h1>
           </div>
           <div className="page-hero__aside">

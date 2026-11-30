@@ -40,7 +40,7 @@ export default function About({ section }) {
           </div>
           <div className="page-hero__aside">
             <p className="lede">
-              Wir bauen nicht einfach eine Holding auf. Wir schaffen ein System, in dem
+              Wir bauen nicht einfach eine Gruppe auf. Wir schaffen ein System, in dem
               Unternehmen, Menschen und gesellschaftliche Verantwortung zusammenwirken.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function About({ section }) {
           </div>
           <p className="lede" style={{ marginTop: '1rem' }}>
             Direkte Unterseiten:{' '}
-            <Link to="/ueber-uns/ansatz" className="text-link">Ansatz (anders)</Link>{' '}
+            <Link to="/ueber-uns/ansatz" className="text-link">Ansatz</Link>{' '}
             · <Link to="/ueber-uns/prinzip" className="text-link">Prinzip</Link>{' '}
             · <Link to="/ueber-uns/flexibilitaet" className="text-link">Flexibilität</Link>{' '}
             · <Link to="/ueber-uns/vision" className="text-link">Vision</Link>{' '}
@@ -79,7 +79,7 @@ export default function About({ section }) {
             eyebrow="Ansatz"
             title={
               <>
-                Was die New Life Solution Holding <em>anders macht?</em>
+                Was New Life Solution <em>anders macht?</em>
               </>
             }
             lede="New Life Solution verbindet Elemente, die normalerweise getrennt betrachtet werden: Unternehmertum, Menschen, Kapital und Wirkung."
