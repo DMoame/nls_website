@@ -208,12 +208,12 @@ export default function About({ section }) {
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="eyebrow">Der Kreislauf</p>
-            <ol className="loop-list">
+            <p className="eyebrow">Wirkungen</p>
+            <ul className="loop-list">
               {loop.map((item) => (
                 <li key={item}>{item}</li>
               ))}
-            </ol>
+            </ul>
           </Reveal>
         </div>
       </section>

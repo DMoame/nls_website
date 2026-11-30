@@ -479,26 +479,24 @@
 }
 
 .loop-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
 }
 
 .loop-list li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line-light);
-  border-radius: 999px;
+  position: relative;
+  padding-left: 1rem;
   color: rgba(247, 244, 236, 0.86);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.loop-list li:not(:last-child)::after {
+.loop-list li::before {
   content: '•';
+  position: absolute;
+  left: 0;
   color: var(--sage-deep);
-  font-size: 0.8rem;
 }
 
 /* Team */
@@ -1140,11 +1138,10 @@
 }
 
 .loop-list--light li {
-  border-color: var(--line);
   color: var(--ink);
 }
 
-.loop-list--light li:not(:last-child)::after {
+.loop-list--light li::before {
   color: var(--forest);
 }
 
